@@ -1,26 +1,161 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Brand Colour Tokens ──────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Amber */
+  --amber-light:  #F5A623;
+  --amber-brand:  #E8941A;
+  --amber-deep:   #C47510;
+  --amber-burn:   #F07848;
+  --amber-glow:   rgba(245, 166, 35, 0.14);
+  --amber-faint:  rgba(245, 166, 35, 0.06);
+  --amber-pale:   #FEF6E8;
+
+  /* Navy */
+  --navy-deep:    #0D1540;
+  --navy-brand:   #1E2B6B;
+  --navy-mid:     #2D3A8C;
+  --navy-royal:   #3D52A8;
+  --navy-pale:    #EEF0FA;
+
+  /* Ink */
+  --ink-void:     #0A0908;
+  --ink-deep:     #111009;
+  --ink-base:     #1A1916;
+  --ink-raised:   #242320;
+  --ink-border:   rgba(255, 255, 255, 0.07);
+
+  /* Text on dark */
+  --text-primary:   #FAFAF8;
+  --text-secondary: rgba(250, 250, 248, 0.45);
+  --text-muted:     #9C9889;
+  --text-amber:     #F5A623;
+
+  /* Emerald */
+  --emerald-brand:  #1A7A5E;
+  --emerald-mid:    #2BA882;
+  --emerald-pale:   #E8F5F0;
+
+  /* Borders */
+  --border-dark:    rgba(255, 255, 255, 0.07);
+  --border-amber:   rgba(245, 166, 35, 0.22);
+  --border-navy:    rgba(30, 43, 107, 0.20);
+  --border-light:   rgba(28, 27, 23, 0.09);
+
+  /* Fonts — variables injected by next/font/google in layout.tsx */
+  --font-display: var(--font-playfair, "Playfair Display", serif);
+  --font-heading: var(--font-syne, "Syne", sans-serif);
+  --font-body:    var(--font-dm-sans, "DM Sans", sans-serif);
+
+  /* shadcn/ui overrides — dark theme defaults */
+  --background: var(--ink-void);
+  --foreground: var(--text-primary);
+  --card: var(--ink-base);
+  --card-foreground: var(--text-primary);
+  --popover: var(--ink-raised);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--amber-brand);
+  --primary-foreground: var(--ink-void);
+  --secondary: var(--ink-raised);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--ink-raised);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--ink-raised);
+  --accent-foreground: var(--text-primary);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--border-dark);
+  --input: var(--ink-raised);
+  --ring: var(--amber-brand);
+  --radius: 0.5rem;
 }
 
+/* ─── Tailwind v4 Theme Extension ──────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colour utilities: bg-amber-brand, text-ink-void, border-navy-brand, etc. */
+  --color-amber-light:   var(--amber-light);
+  --color-amber-brand:   var(--amber-brand);
+  --color-amber-deep:    var(--amber-deep);
+  --color-amber-burn:    var(--amber-burn);
+  --color-amber-glow:    var(--amber-glow);
+  --color-amber-faint:   var(--amber-faint);
+  --color-amber-pale:    var(--amber-pale);
+
+  --color-navy-deep:     var(--navy-deep);
+  --color-navy-brand:    var(--navy-brand);
+  --color-navy-mid:      var(--navy-mid);
+  --color-navy-royal:    var(--navy-royal);
+  --color-navy-pale:     var(--navy-pale);
+
+  --color-ink-void:      var(--ink-void);
+  --color-ink-deep:      var(--ink-deep);
+  --color-ink-base:      var(--ink-base);
+  --color-ink-raised:    var(--ink-raised);
+  --color-ink-border:    var(--ink-border);
+
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-amber:     var(--text-amber);
+
+  --color-emerald-brand:  var(--emerald-brand);
+  --color-emerald-mid:    var(--emerald-mid);
+  --color-emerald-pale:   var(--emerald-pale);
+
+  --color-border-dark:    var(--border-dark);
+  --color-border-amber:   var(--border-amber);
+  --color-border-navy:    var(--border-navy);
+  --color-border-light:   var(--border-light);
+
+  /* shadcn tokens */
+  --color-background:   var(--background);
+  --color-foreground:   var(--foreground);
+  --color-card:         var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover:      var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary:      var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary:    var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:        var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent:       var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive:  var(--destructive);
+  --color-border:       var(--border);
+  --color-input:        var(--input);
+  --color-ring:         var(--ring);
+
+  /* Font families — map Tailwind utilities to :root vars */
+  --font-display: var(--font-playfair, "Playfair Display", serif);
+  --font-heading: var(--font-syne, "Syne", sans-serif);
+  --font-body:    var(--font-dm-sans, "DM Sans", sans-serif);
+  --font-sans:    var(--font-dm-sans, "DM Sans", sans-serif);
+
+  /* Radius */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Base Layer ────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  html {
+    @apply scroll-smooth;
+  }
 }

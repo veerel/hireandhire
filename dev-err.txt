@@ -1,0 +1,765 @@
+[browser] React does not recognize the `asChild` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `aschild` instead. If you accidentally passed it from a parent component, remove it from the DOM element. 
+[browser] In HTML, <button> cannot be a descendant of <button>.
+This will cause a hydration error.
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:Promise, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <HomePage>
+          <script>
+          <script>
+          <CustomCursor>
+          <Navbar>
+            <header className="fixed top-..." style={{...}}>
+              <nav className="max-w-[110...">
+                <LinkComponent>
+                <ul>
+                <div>
+                <Sheet open={false} onOpenChange={function bound dispatchSetState}>
+                  <DialogRoot data-slot="sheet" open={false} onOpenChange={function bound dispatchSetState}>
+                    <SheetTrigger asChild={true} className="md:hidden">
+                      <DialogTrigger data-slot="sheet-trigger" asChild={true} className="md:hidden">
+>                       <button
+>                         type="button"
+>                         onClick={function}
+>                         onMouseDown={function}
+>                         onKeyDown={function}
+>                         onKeyUp={function}
+>                         onPointerDown={function}
+>                         tabIndex={0}
+>                         disabled={false}
+>                         data-base-ui-click-trigger=""
+>                         id="base-ui-_r_4_"
+>                         aria-haspopup="dialog"
+>                         aria-expanded={false}
+>                         aria-controls={undefined}
+>                         data-slot="sheet-trigger"
+>                         asChild={true}
+>                         ref={function}
+>                         className="md:hidden"
+>                       >
+>                         <button aria-label="Open menu" className="text-text-primary p-1">
+                    ...
+          ...
+      ...
+ 
+[browser] <button> cannot contain a nested <button>.
+See this log for the ancestor stack trace. 
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+React does not recognize the `asChild` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `aschild` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+[browser] In HTML, <button> cannot be a descendant of <button>.
+This will cause a hydration error.
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="page.tsx">
+        <SegmentTrieNode>
+        <HomePage>
+          <script>
+          <script>
+          <CustomCursor>
+          <Navbar>
+            <header className="fixed top-..." style={{...}}>
+              <nav className="max-w-[120...">
+                <LinkComponent>
+                <ul>
+                <LinkComponent>
+                <Sheet open={false} onOpenChange={function bound dispatchSetState}>
+                  <DialogRoot data-slot="sheet" open={false} onOpenChange={function bound dispatchSetState}>
+                    <SheetTrigger asChild={true} className="lg:hidden">
+                      <DialogTrigger data-slot="sheet-trigger" asChild={true} className="lg:hidden">
+>                       <button
+>                         type="button"
+>                         onClick={function}
+>                         onMouseDown={function}
+>                         onKeyDown={function}
+>                         onKeyUp={function}
+>                         onPointerDown={function}
+>                         tabIndex={0}
+>                         disabled={false}
+>                         data-base-ui-click-trigger=""
+>                         id="base-ui-_R_6p4lrlb_"
+>                         aria-haspopup="dialog"
+>                         aria-expanded={false}
+>                         aria-controls={undefined}
+>                         data-slot="sheet-trigger"
+>                         asChild={true}
+>                         ref={function}
+>                         className="lg:hidden"
+>                       >
+>                         <button aria-label="Open menu" className="text-text-primary p-1 shrink-0">
+                    ...
+          ...
+      ...
+ 
+[browser] <button> cannot contain a nested <button>.
+See this log for the ancestor stack trace. 
+[browser] React does not recognize the `asChild` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `aschild` instead. If you accidentally passed it from a parent component, remove it from the DOM element. 
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at Navbar (src/components/shared/Navbar.tsx:98:13)
+    at HomePage (src\app\page.tsx:24:7)
+   96 |         <Sheet open={open} onOpenChange={setOpen}>
+   97 |           <SheetTrigger asChild className="lg:hidden">
+>  98 |             <button aria-label="Open menu" className="text-text-primary p-1 shrink-0">
+      |             ^
+   99 |               <Menu size={22} />
+  100 |             </button>
+  101 |           </SheetTrigger>
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+⨯ ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  [90m4 |[0m [36mimport[0m { useSearchParams } [36mfrom[0m [32m'next/navigation'[0m;
+  [90m5 |[0m [36mimport[0m { motion } [36mfrom[0m [32m'framer-motion'[0m;
+[31m[1m>[0m [90m6 |[0m [36mimport[0m { [33mSend[0m, [33mCheckCircle[0m, [33mMail[0m, [33mLinkedin[0m } [36mfrom[0m [32m'lucide-react'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m [36mimport[0m { [33mInput[0m } [36mfrom[0m [32m'@/components/ui/input'[0m;
+  [90m8 |[0m [36mimport[0m { [33mTextarea[0m } [36mfrom[0m [32m'@/components/ui/textarea'[0m;
+  [90m9 |[0m [36mimport[0m { [33mLabel[0m } [36mfrom[0m [32m'@/components/ui/label'[0m;
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+
+
+./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  [90m4 |[0m [36mimport[0m { useSearchParams } [36mfrom[0m [32m'next/navigation'[0m;
+  [90m5 |[0m [36mimport[0m { motion } [36mfrom[0m [32m'framer-motion'[0m;
+[31m[1m>[0m [90m6 |[0m [36mimport[0m { [33mSend[0m, [33mCheckCircle[0m, [33mMail[0m, [33mLinkedin[0m } [36mfrom[0m [32m'lucide-react'[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m7 |[0m [36mimport[0m { [33mInput[0m } [36mfrom[0m [32m'@/components/ui/input'[0m;
+  [90m8 |[0m [36mimport[0m { [33mTextarea[0m } [36mfrom[0m [32m'@/components/ui/textarea'[0m;
+  [90m9 |[0m [36mimport[0m { [33mLabel[0m } [36mfrom[0m [32m'@/components/ui/label'[0m;
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] Uncaught Error: ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/app/(public)/contact/page.tsx:6:1)
+    at <unknown> (Error: (./src/app/(public)/contact/page.tsx:6:1)
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] Uncaught Error: ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/app/(public)/contact/page.tsx:6:1)
+    at <unknown> (Error: (./src/app/(public)/contact/page.tsx:6:1)
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] Uncaught Error: ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/app/(public)/contact/page.tsx:6:1)
+    at <unknown> (Error: (./src/app/(public)/contact/page.tsx:6:1)
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component] 
+[browser] Uncaught Error: ./src/app/(public)/contact/page.tsx:6:1
+Export Linkedin doesn't exist in target module
+  4 | import { useSearchParams } from 'next/navigation';
+  5 | import { motion } from 'framer-motion';
+> 6 | import { Send, CheckCircle, Mail, Linkedin } from 'lucide-react';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { Input } from '@/components/ui/input';
+  8 | import { Textarea } from '@/components/ui/textarea';
+  9 | import { Label } from '@/components/ui/label';
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/(public)/contact/page.tsx [Client Component Browser]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/(public)/contact/page.tsx [Client Component SSR]
+    ./src/app/(public)/contact/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/app/(public)/contact/page.tsx:6:1)
+    at <unknown> (Error: (./src/app/(public)/contact/page.tsx:6:1)
