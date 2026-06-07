@@ -193,3 +193,15 @@
  GET /why-choose-us 200 in 548ms (next.js: 178ms, application-code: 371ms)
  GET /why-choose-us 200 in 239ms (next.js: 5ms, application-code: 233ms)
  GET /why-choose-us 200 in 140ms (next.js: 9ms, application-code: 131ms)
+○ Compiling /caas ...
+ GET /caas 200 in 7.2s (next.js: 6.5s, application-code: 656ms)
+ GET /pricing 200 in 943ms (next.js: 787ms, application-code: 156ms)
+ GET /proof 200 in 12.9s (next.js: 2.5s, application-code: 10.5s)
+ GET /contact 200 in 446ms (next.js: 375ms, application-code: 71ms)
+✓ Compiled in 1418ms
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.11:3000
+- Environments: .env.local
+✓ Ready in 1161ms
+
