@@ -109,8 +109,11 @@ export default function Footer() {
           <p className="font-body text-xs text-text-muted">
             © {new Date().getFullYear()} HIRE n HIRE. All rights reserved. · Chennai, India
           </p>
-          <Link href="/admin/login"
-            className="font-body text-xs text-text-muted hover:text-amber-brand transition-colors">
+          <Link
+            href="/admin/login"
+            className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg border transition-colors text-text-muted hover:text-amber-brand hover:border-amber-brand/40"
+            style={{ borderColor: 'rgba(255,255,255,0.07)' }}
+          >
             Admin Login
           </Link>
         </div>

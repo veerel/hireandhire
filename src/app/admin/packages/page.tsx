@@ -12,17 +12,17 @@ import { Plus, Edit, Trash2, X, Loader2 } from 'lucide-react';
 import { colors } from '@/lib/theme';
 
 interface PackageWithFeatures {
-  id: string; name: string; price_display: string; price_period: string;
+  id: string; name: string; type: 'blog' | 'caas'; price_display: string; price_period: string;
   is_featured: boolean; is_visible: boolean; badge_text: string | null;
   cta_text: string; display_order: number; features: string[];
 }
 
 interface PackageForm {
-  id?: string; name: string; price_display: string; price_period: string;
+  id?: string; name: string; type: 'blog' | 'caas'; price_display: string; price_period: string;
   is_featured: boolean; is_visible: boolean; badge_text: string;
   cta_text: string; display_order: number; features: string[];
 }
-const EMPTY: PackageForm = { name: '', price_display: '', price_period: 'per month', is_featured: false, is_visible: true, badge_text: '', cta_text: 'Get Started', display_order: 0, features: [''] };
+const EMPTY: PackageForm = { name: '', type: 'blog', price_display: '', price_period: 'per month', is_featured: false, is_visible: true, badge_text: '', cta_text: 'Get Started', display_order: 0, features: [''] };
 
 export default function PackagesAdminPage() {
   const [items, setItems] = useState<PackageWithFeatures[]>([]);
@@ -45,7 +45,7 @@ export default function PackagesAdminPage() {
 
   function openNew() { setForm(EMPTY); setMsg(''); setOpen(true); }
   function openEdit(p: PackageWithFeatures) {
-    setForm({ id: p.id, name: p.name, price_display: p.price_display, price_period: p.price_period, is_featured: Boolean(p.is_featured), is_visible: Boolean(p.is_visible), badge_text: p.badge_text || '', cta_text: p.cta_text, display_order: p.display_order, features: p.features.length ? p.features : [''] });
+    setForm({ id: p.id, name: p.name, type: p.type || 'blog', price_display: p.price_display, price_period: p.price_period, is_featured: Boolean(p.is_featured), is_visible: Boolean(p.is_visible), badge_text: p.badge_text || '', cta_text: p.cta_text, display_order: p.display_order, features: p.features.length ? p.features : [''] });
     setMsg(''); setOpen(true);
   }
 
@@ -92,10 +92,16 @@ export default function PackagesAdminPage() {
             {items.map((p) => (
               <div key={p.id} className="rounded-xl border p-5"
                 style={{ background: colors.ink.raised, borderColor: p.is_featured ? colors.amber.brand : colors.ink.border }}>
-                {p.badge_text && (
-                  <span className="font-heading text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded text-ink-void mb-2 inline-block"
-                    style={{ background: colors.amber.brand }}>{p.badge_text}</span>
-                )}
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="font-heading text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded"
+                    style={{ background: p.type === 'caas' ? colors.navy.brand : colors.ink.border, color: p.type === 'caas' ? '#fff' : colors.text.muted }}>
+                    {p.type === 'caas' ? 'CaaS' : 'Blog'}
+                  </span>
+                  {p.badge_text && (
+                    <span className="font-heading text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded text-ink-void"
+                      style={{ background: colors.amber.brand }}>{p.badge_text}</span>
+                  )}
+                </div>
                 <p className="font-heading font-bold text-text-muted text-xs uppercase tracking-widest">{p.name}</p>
                 <p className="font-heading font-black text-2xl text-text-primary my-1">{p.price_display}</p>
                 {p.price_period && <p className="font-body text-xs text-text-muted mb-3">{p.price_period}</p>}
@@ -122,6 +128,25 @@ export default function PackagesAdminPage() {
               <DialogTitle className="font-display font-bold text-text-primary">{form.id ? 'Edit' : 'New'} Package</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
+              {/* Type selector */}
+              <div className="space-y-1">
+                <Label className="font-heading text-[10px] uppercase tracking-widest text-text-muted">Package Type</Label>
+                <div className="flex gap-2">
+                  {(['blog', 'caas'] as const).map((t) => (
+                    <button key={t} type="button"
+                      onClick={() => setForm({ ...form, type: t })}
+                      className="flex-1 h-9 rounded-lg font-heading text-xs font-bold uppercase tracking-widest transition-all"
+                      style={{
+                        background: form.type === t ? colors.amber.brand : 'transparent',
+                        color:      form.type === t ? colors.ink.void : colors.text.muted,
+                        border:     `1px solid ${form.type === t ? colors.amber.brand : colors.ink.border}`,
+                      }}>
+                      {t === 'caas' ? 'CaaS Plan' : 'Blog Package'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1"><Label className="font-heading text-[10px] uppercase tracking-widest text-text-muted">Name *</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-ink-raised border-ink-border text-text-primary h-9 text-sm" /></div>
                 <div className="space-y-1"><Label className="font-heading text-[10px] uppercase tracking-widest text-text-muted">Price</Label><Input value={form.price_display} onChange={(e) => setForm({ ...form, price_display: e.target.value })} placeholder="₹9,999" className="bg-ink-raised border-ink-border text-text-primary h-9 text-sm" /></div>

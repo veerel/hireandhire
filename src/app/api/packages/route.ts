@@ -3,15 +3,15 @@ import { auth } from '@/lib/auth';
 import { query } from '@/lib/db';
 import type { DbPackage, DbPackageFeature } from '@/types';
 
-// GET /api/packages — public, visible packages with features
-export async function GET() {
+// GET /api/packages — public, visible packages with features; ?type=blog|caas
+export async function GET(request: NextRequest) {
+  const type = new URL(request.url).searchParams.get('type');
+  const where = type ? 'WHERE is_visible = 1 AND type = ?' : 'WHERE is_visible = 1';
+  const params = type ? [type] : [];
+
   const [packages, features] = await Promise.all([
-    query<DbPackage>(
-      'SELECT * FROM packages WHERE is_visible = 1 ORDER BY display_order ASC'
-    ),
-    query<DbPackageFeature>(
-      'SELECT * FROM package_features ORDER BY sort_order ASC'
-    ),
+    query<DbPackage>(`SELECT * FROM packages ${where} ORDER BY display_order ASC`, params),
+    query<DbPackageFeature>('SELECT * FROM package_features ORDER BY sort_order ASC'),
   ]);
 
   const packagesWithFeatures = packages.map((pkg) => ({
@@ -28,15 +28,15 @@ export async function POST(request: NextRequest) {
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const body = await request.json();
-  const { name, price_display, price_period, is_featured, is_visible, badge_text, cta_text, display_order, features } = body;
+  const { name, type, price_display, price_period, is_featured, is_visible, badge_text, cta_text, display_order, features } = body;
   if (!name?.trim() || !price_display?.trim())
     return NextResponse.json({ error: 'name and price_display are required' }, { status: 400 });
 
   const id = crypto.randomUUID();
   await query(
-    `INSERT INTO packages (id, name, price_display, price_period, is_featured, is_visible, badge_text, cta_text, display_order)
-     VALUES (?,?,?,?,?,?,?,?,?)`,
-    [id, name.trim(), price_display.trim(), price_period || 'per month',
+    `INSERT INTO packages (id, name, type, price_display, price_period, is_featured, is_visible, badge_text, cta_text, display_order)
+     VALUES (?,?,?,?,?,?,?,?,?,?)`,
+    [id, name.trim(), type || 'blog', price_display.trim(), price_period || 'per month',
      is_featured ? 1 : 0, is_visible !== false ? 1 : 0,
      badge_text || null, cta_text || 'Get Started', display_order ?? 0]
   );

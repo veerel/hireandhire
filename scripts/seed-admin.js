@@ -40,19 +40,19 @@ async function seed() {
     const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, BCRYPT_ROUNDS);
 
     const [rows] = await conn.execute(
-      'SELECT id FROM users WHERE email = ?',
+      'SELECT id FROM hnh_admins WHERE email = ?',
       [ADMIN_EMAIL]
     );
 
     if (rows.length > 0) {
       await conn.execute(
-        'UPDATE users SET password_hash = ? WHERE email = ?',
+        'UPDATE hnh_admins SET password_hash = ? WHERE email = ?',
         [passwordHash, ADMIN_EMAIL]
       );
       console.log(`✓ Admin user updated: ${ADMIN_EMAIL}`);
     } else {
       await conn.execute(
-        'INSERT INTO users (id, email, password_hash) VALUES (?, ?, ?)',
+        'INSERT INTO hnh_admins (id, email, password_hash) VALUES (?, ?, ?)',
         [id, ADMIN_EMAIL, passwordHash]
       );
       console.log(`✓ Admin user created: ${ADMIN_EMAIL}`);

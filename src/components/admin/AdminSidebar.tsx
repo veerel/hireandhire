@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import {
   BarChart2, MessageSquare, FileText, Star, Package,
-  LogOut, Settings,
+  LogOut, Settings, ExternalLink,
 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
@@ -87,6 +87,13 @@ export default function AdminSidebar({ unreadEnquiries = 0 }: AdminSidebarProps)
       {/* Bottom */}
       <div className="px-3 py-4 border-t" style={{ borderColor: colors.ink.border }}>
         <NavLink href="/admin/settings" icon={Settings} label="Settings" />
+        <button
+          onClick={() => signOut({ callbackUrl: '/' })}
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-heading text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-ink-raised transition-all mt-1"
+        >
+          <ExternalLink size={16} />
+          Return to Website
+        </button>
         <button
           onClick={() => signOut({ callbackUrl: '/admin/login' })}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-heading text-sm font-medium text-text-secondary hover:text-red-400 hover:bg-red-950/20 transition-all mt-1"

@@ -21,8 +21,8 @@ export default function LiveTicker() {
       <span className="inline-block w-2 h-2 rounded-full bg-amber-brand animate-pulse" />
       <span className="font-body text-sm text-text-secondary">
         Words written today&nbsp;
-        <span className="font-heading font-bold text-amber-light tabular-nums">
-          {count.toLocaleString('en-IN')}
+        <span className="font-heading font-bold text-amber-light tabular-nums" suppressHydrationWarning>
+          {count.toLocaleString()}
         </span>
       </span>
     </div>

@@ -1,14 +1,11 @@
 import Link from 'next/link';
-import { Check, ArrowRight, Clock, FileText, Search, Rocket } from 'lucide-react';
+import { Check, ArrowRight, Clock, FileText, Search, Rocket, Zap } from 'lucide-react';
 import type { Metadata } from 'next';
 import { colors } from '@/lib/theme';
+import DeliverySlideshow from './DeliverySlideshow';
+import { innerPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'How We Write — Our Content Process | HIRE n HIRE',
-  description:
-    'From brief to published in days. See exactly how HIRE n HIRE researches, writes, and delivers SEO content for corporates, agencies & web builders.',
-  alternates: { canonical: 'https://hireandhire.in/how-we-do-it' },
-};
+export const metadata: Metadata = innerPageMetadata['how-we-do-it'];
 
 const STEPS = [
   {
@@ -57,20 +54,6 @@ const STEPS = [
   },
 ];
 
-const TIMELINES = [
-  { format: 'Blog Article',        days: '5 days',   words: '1,000–3,000 words' },
-  { format: 'Web Copy',            days: '7 days',   words: 'Per page' },
-  { format: 'White Paper',         days: '14 days',  words: '2,000–5,000 words' },
-  { format: 'Product Description', days: '3 days',   words: '150–300 words' },
-];
-
-const REVISION_POINTS = [
-  'Starter plans include 2 revision rounds per piece.',
-  'Growth and CaaS plans have unlimited revisions.',
-  'Revisions must be requested within 7 days of delivery.',
-  'Structural rewrites (new angle/topic) count as a new order.',
-];
-
 const BRIEF_CHECKLIST = [
   'Target keyword and 2–3 secondary keywords',
   'Audience — who are they, what do they know?',
@@ -78,6 +61,13 @@ const BRIEF_CHECKLIST = [
   'Word count target or competitor benchmark',
   'Internal links to include',
   'Any factual data you want referenced',
+];
+
+const REVISION_POINTS = [
+  'Starter plans include 2 revision rounds per piece.',
+  'Growth and CaaS plans have unlimited revisions.',
+  'Revisions must be requested within 7 days of delivery.',
+  'Structural rewrites (new angle/topic) count as a new order.',
 ];
 
 export default function HowWeDoItPage() {
@@ -107,7 +97,7 @@ export default function HowWeDoItPage() {
       <section className="py-24 bg-ink-void">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
           <div className="space-y-6">
-            {STEPS.map((step, i) => {
+            {STEPS.map((step) => {
               const Icon = step.icon;
               return (
                 <div
@@ -141,7 +131,7 @@ export default function HowWeDoItPage() {
                     </span>
                   </div>
 
-                  {/* Right — two columns */}
+                  {/* Right */}
                   <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <p className="font-heading text-[10px] font-bold uppercase tracking-widest text-text-muted mb-3">
@@ -183,28 +173,37 @@ export default function HowWeDoItPage() {
         </div>
       </section>
 
-      {/* Timelines */}
-      <section className="py-20 bg-ink-deep border-y border-ink-border">
-        <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
-          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
-            Delivery Timelines
-          </p>
-          <h2 className="font-display font-black text-text-primary mb-10"
-            style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}>
-            Know exactly when to expect your content.
-          </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {TIMELINES.map((t) => (
-              <div key={t.format} className="rounded-xl border p-6 text-center"
-                style={{ background: colors.ink.base, borderColor: colors.ink.border }}>
-                <p className="font-heading font-black text-3xl text-amber-brand mb-1">{t.days}</p>
-                <p className="font-heading font-bold text-sm text-text-primary mb-1">{t.format}</p>
-                <p className="font-body text-xs text-text-muted">{t.words}</p>
-              </div>
-            ))}
+      {/* Priority upsell — HW-04 */}
+      <section className="py-10 border-y border-ink-border" style={{ background: colors.amber.faint }}>
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <div
+              className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+              style={{ background: colors.amber.brand }}
+            >
+              <Zap size={20} style={{ color: colors.ink.void }} />
+            </div>
+            <div>
+              <p className="font-heading font-black text-text-primary text-base mb-0.5">
+                Skip the Queue — ₹499 add-on
+              </p>
+              <p className="font-body text-sm text-text-secondary max-w-lg">
+                Need it faster? The priority add-on gets your brief assigned to a writer within the hour
+                and moved to the top of the delivery queue. Same quality — significantly faster.
+              </p>
+            </div>
           </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 font-heading font-bold text-sm bg-amber-brand hover:bg-amber-burn text-ink-void h-11 px-6 rounded-lg transition-colors shrink-0"
+          >
+            Add Priority <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
+
+      {/* Delivery formats slideshow — HW-02 + HW-03 */}
+      <DeliverySlideshow />
 
       {/* Brief checklist + Revision policy */}
       <section className="py-20 bg-ink-void">

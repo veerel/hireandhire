@@ -66,6 +66,7 @@ export interface DbTestimonial {
 export interface DbPackage {
   id: string;
   name: string;
+  type: 'blog' | 'caas';
   price_display: string;
   price_period: string;
   is_featured: number;
@@ -73,6 +74,7 @@ export interface DbPackage {
   badge_text: string | null;
   cta_text: string;
   display_order: number;
+  features?: string[];
   created_at: Date;
   updated_at: Date;
 }

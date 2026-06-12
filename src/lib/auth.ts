@@ -15,7 +15,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!credentials?.email || !credentials?.password) return null;
 
         const user = await queryOne<DbUser>(
-          'SELECT id, email, password_hash FROM users WHERE email = ?',
+          'SELECT id, email, password_hash FROM hnh_admins WHERE email = ?',
           [credentials.email]
         );
 

@@ -9,8 +9,15 @@ import LiveTicker from '@/components/shared/LiveTicker';
 import { animation, colors } from '@/lib/theme';
 
 const TYPEWRITER_WORDS = [
-  'blog articles.', 'web copy.', 'SEO content.',
-  'white papers.', 'email sequences.', 'CaaS retainers.',
+  'SEO content.',
+  'website landing pages.',
+  'blog posts.',
+  'comparison articles.',
+  'ultimate guides.',
+  'case studies.',
+  'sports articles.',
+  'industry reports.',
+  'statistics pages.',
 ];
 
 function Typewriter() {
@@ -66,7 +73,7 @@ export default function HeroSection() {
           className="inline-flex items-center gap-2 mb-8">
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-light animate-pulse" />
           <span className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand">
-            Content Writing Agency · Est. 2022 · Chennai
+            Content Writing Agency · Est. 2023 · Chennai
           </span>
         </motion.div>
 
@@ -91,7 +98,7 @@ export default function HeroSection() {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35 }}
           className="flex flex-wrap gap-4 mb-14">
           <Link href="#packages" className={btnPrimary}>See Packages</Link>
-          <Link href="#results" className={btnOutline} style={{ borderColor: colors.border.amber }}>
+          <Link href="#proof" className={btnOutline} style={{ borderColor: colors.border.amber }}>
             View Our Work →
           </Link>
         </motion.div>

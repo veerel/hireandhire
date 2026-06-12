@@ -13,11 +13,40 @@ import PackagesSection from '@/components/landing/PackagesSection';
 import BlogPreview from '@/components/landing/BlogPreview';
 import CTASection from '@/components/landing/CTASection';
 import { organizationSchema, localBusinessSchema, homeMetadata } from '@/lib/seo';
+import { query } from '@/lib/db';
 import type { Metadata } from 'next';
+import type { DbTestimonial, DbPackage, DbPackageFeature } from '@/types';
 
 export const metadata: Metadata = homeMetadata;
 
-export default function HomePage() {
+async function getHomeData() {
+  try {
+    const [testimonials, packages, features] = await Promise.all([
+      query<DbTestimonial>(
+        'SELECT * FROM testimonials WHERE is_visible = 1 ORDER BY display_order ASC, created_at DESC'
+      ),
+      query<DbPackage>(
+        "SELECT * FROM packages WHERE is_visible = 1 AND type = 'blog' ORDER BY display_order ASC LIMIT 3"
+      ),
+      query<DbPackageFeature>(
+        'SELECT * FROM package_features ORDER BY sort_order ASC'
+      ),
+    ]);
+
+    const packagesWithFeatures = packages.map((pkg) => ({
+      ...pkg,
+      features: features.filter((f) => f.package_id === pkg.id).map((f) => f.feature),
+    }));
+
+    return { testimonials, packages: packagesWithFeatures };
+  } catch {
+    return { testimonials: [], packages: [] };
+  }
+}
+
+export default async function HomePage() {
+  const { testimonials, packages } = await getHomeData();
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
@@ -30,8 +59,8 @@ export default function HomePage() {
         <PositionSection />
         <ServicesBento />
         <AuthoritySection />
-        <ProofSection />
-        <PackagesSection />
+        <ProofSection testimonials={testimonials} />
+        <PackagesSection packages={packages} />
         <BlogPreview />
         <CTASection />
       </main>

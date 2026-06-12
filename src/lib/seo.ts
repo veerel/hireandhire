@@ -16,7 +16,7 @@ export const homeMetadata: Metadata = {
     description: "India's dedicated content writing partner for corporates, agencies & web builders.",
     url: SITE_URL,
     siteName: SITE_NAME,
-    images: [{ url: `${SITE_URL}/images/og-home.jpg`, width: 1200, height: 630 }],
+    images: [{ url: `${SITE_URL}/images/logo.jpg`, width: 1200, height: 630 }],
     locale: 'en_IN',
     type: 'website',
   },
@@ -25,23 +25,92 @@ export const homeMetadata: Metadata = {
     title: 'Content Writing Agency India | HIRE n HIRE',
     description: "India's dedicated content writing partner.",
     site: TWITTER_HANDLE,
-    images: [`${SITE_URL}/images/og-home.jpg`],
+    images: [`${SITE_URL}/images/logo.jpg`],
   },
   alternates: { canonical: SITE_URL },
 };
+
+// Shared OG defaults for inner pages that don't have a custom image
+function innerPageOG(title: string, description: string, path: string): Metadata['openGraph'] {
+  return {
+    title,
+    description,
+    url: `${SITE_URL}${path}`,
+    siteName: SITE_NAME,
+    images: [{ url: `${SITE_URL}/images/logo.jpg`, width: 1200, height: 630 }],
+    locale: 'en_IN',
+    type: 'website',
+  };
+}
+function innerPageTwitter(title: string, description: string): Metadata['twitter'] {
+  return {
+    card: 'summary_large_image',
+    title,
+    description,
+    site: TWITTER_HANDLE,
+    images: [`${SITE_URL}/images/logo.jpg`],
+  };
+}
 
 export const blogIndexMetadata: Metadata = {
   title: 'Content Writing Blog | SEO Tips & Strategy | HIRE n HIRE',
   description:
     'Practical content writing tips, SEO strategy, and case studies from HIRE n HIRE — your dedicated content writing partner.',
-  openGraph: {
-    title: 'Content Writing Blog | HIRE n HIRE',
-    url: `${SITE_URL}/blog`,
-    siteName: SITE_NAME,
-    locale: 'en_IN',
-    type: 'website',
-  },
+  openGraph: innerPageOG('Content Writing Blog | HIRE n HIRE', 'SEO tips, content strategy, and writing guides from India\'s dedicated content agency.', '/blog'),
+  twitter: innerPageTwitter('Content Writing Blog | HIRE n HIRE', 'SEO tips, content strategy, and writing guides.'),
   alternates: { canonical: `${SITE_URL}/blog` },
+};
+
+export const innerPageMetadata: Record<string, Metadata> = {
+  'how-we-do-it': {
+    title: 'How We Write — Our Content Process | HIRE n HIRE',
+    description: 'From brief to published in days. See how HIRE n HIRE researches, writes, and delivers SEO content for corporates, agencies & web builders.',
+    openGraph: innerPageOG('How We Write | HIRE n HIRE', 'A clear 4-step process: brief, research, draft, rank. No agency runaround.', '/how-we-do-it'),
+    twitter: innerPageTwitter('How We Write | HIRE n HIRE', 'Brief to published in days. Our 4-step content process explained.'),
+    alternates: { canonical: `${SITE_URL}/how-we-do-it` },
+  },
+  'why-choose-us': {
+    title: 'Why Choose HIRE n HIRE | Content Writing Partner India',
+    description: 'Content-only focus, SEO-first writing, dedicated writers. See why corporates and agencies choose HIRE n HIRE over freelancers and full-service agencies.',
+    openGraph: innerPageOG('Why HIRE n HIRE | Content Writing Partner', 'Content-only specialists. SEO-first by default. 3 decades of team experience.', '/why-choose-us'),
+    twitter: innerPageTwitter('Why HIRE n HIRE', 'Content-only specialists trusted by 150+ clients across India.'),
+    alternates: { canonical: `${SITE_URL}/why-choose-us` },
+  },
+  caas: {
+    title: 'Content as a Service (CaaS) | Monthly Content Retainer | HIRE n HIRE',
+    description: 'Content on autopilot. One retainer, one dedicated writer, guaranteed monthly volume across all formats. The content subscription built for serious publishers.',
+    openGraph: innerPageOG('CaaS — Content on Autopilot | HIRE n HIRE', 'Monthly retainer. All formats. Guaranteed volume. Zero overhead.', '/caas'),
+    twitter: innerPageTwitter('Content as a Service | HIRE n HIRE', 'One brief a month. Guaranteed word volume. All formats covered.'),
+    alternates: { canonical: `${SITE_URL}/caas` },
+  },
+  pricing: {
+    title: 'Content Writing Pricing & Packages | HIRE n HIRE',
+    description: 'Transparent blog writing packages, CaaS retainer plans, and pay-per-word pricing. No hidden fees, no lock-in contracts.',
+    openGraph: innerPageOG('Content Writing Pricing | HIRE n HIRE', 'Blog packages from ₹4,599/mo. CaaS plans from ₹13,499/mo. Pay per word available.', '/pricing'),
+    twitter: innerPageTwitter('Content Writing Pricing | HIRE n HIRE', 'Simple, honest pricing. No hidden fees.'),
+    alternates: { canonical: `${SITE_URL}/pricing` },
+  },
+  proof: {
+    title: 'Client Results & Testimonials | HIRE n HIRE',
+    description: 'Real SERP rankings, client testimonials, and case results from HIRE n HIRE — India\'s dedicated content writing agency.',
+    openGraph: innerPageOG('Client Results & Testimonials | HIRE n HIRE', 'Page-one rankings, 150+ happy clients, 312% average ranking improvement.', '/proof'),
+    twitter: innerPageTwitter('Client Results | HIRE n HIRE', 'Real rankings. Real clients. Real results.'),
+    alternates: { canonical: `${SITE_URL}/proof` },
+  },
+  contact: {
+    title: 'Contact HIRE n HIRE | Get a Content Writing Quote',
+    description: 'Start your content brief or request a quote from HIRE n HIRE. We respond within 24 hours on business days. Based in Chennai, India.',
+    openGraph: innerPageOG('Contact HIRE n HIRE', 'Submit a brief in 3 minutes. We respond within 24 hours.', '/contact'),
+    twitter: innerPageTwitter('Contact HIRE n HIRE', 'Get a content writing quote in 24 hours.'),
+    alternates: { canonical: `${SITE_URL}/contact` },
+  },
+  services: {
+    title: 'Content Writing Services | HIRE n HIRE',
+    description: 'Blog writing, web copywriting, SEO content, case studies, landing pages, white papers and more. All content formats from one dedicated agency.',
+    openGraph: innerPageOG('Content Writing Services | HIRE n HIRE', 'Every format. Every industry. One content agency.', '/services'),
+    twitter: innerPageTwitter('Content Writing Services | HIRE n HIRE', '10 content formats. One dedicated agency. Chennai, India.'),
+    alternates: { canonical: `${SITE_URL}/services` },
+  },
 };
 
 // ─── Dynamic metadata for blog post ──────────────────────────────
@@ -87,7 +156,7 @@ export const organizationSchema = {
   '@type': 'Organization',
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo.png`,
+  logo: `${SITE_URL}/images/logo.jpg`,
   description:
     'Content writing agency specialising in SEO blogs, web copy, and Content as a Service.',
   address: {
@@ -108,7 +177,7 @@ export const localBusinessSchema = {
   name: SITE_NAME,
   description: 'Dedicated content writing agency for corporates, marketing agencies and web builders.',
   url: SITE_URL,
-  telephone: '',
+  email: 'hello@hireandhire.in',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chennai',
@@ -135,9 +204,9 @@ export function buildBlogPostingSchema(post: DbBlog) {
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo.png` },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo.jpg` },
     },
-    image: post.og_image_url || post.cover_image_url || `${SITE_URL}/images/og-home.jpg`,
+    image: post.og_image_url || post.cover_image_url || `${SITE_URL}/images/logo.jpg`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
   };
 }

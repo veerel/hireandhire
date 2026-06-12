@@ -39,7 +39,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${syne.variable} ${dmSans.variable}`}
     >
-      <body className="min-h-full bg-ink-void text-text-primary antialiased">
+      <body className="min-h-full bg-ink-void text-text-primary antialiased" suppressHydrationWarning>
         {children}
       </body>
     </html>

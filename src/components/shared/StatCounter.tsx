@@ -14,6 +14,16 @@ interface StatCounterProps {
   numberClassName?: string;
 }
 
+function formatCount(n: number, end: number): string {
+  // Abbreviate large numbers so the element width stays stable
+  if (end >= 1_000_000) {
+    const m = n / 1_000_000;
+    return m >= 1 ? m.toFixed(1).replace('.0', '') + 'M' : Math.round(n / 1_000) + 'K';
+  }
+  if (end >= 10_000) return Math.round(n / 1_000).toFixed(0) + 'K';
+  return String(n);
+}
+
 export default function StatCounter({
   end,
   suffix = '',
@@ -23,14 +33,14 @@ export default function StatCounter({
   numberClassName,
 }: StatCounterProps) {
   const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref      = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
-  const started = useRef(false);
+  const started  = useRef(false);
 
   useEffect(() => {
     if (!isInView || started.current) return;
     started.current = true;
-    const duration = animation.counterDuration * 1000;
+    const duration  = animation.counterDuration * 1000;
     const startTime = performance.now();
     function easeOut(t: number) { return 1 - Math.pow(1 - t, 3); }
     function tick(now: number) {
@@ -43,8 +53,11 @@ export default function StatCounter({
 
   return (
     <div ref={ref} className={cn('text-center', className)}>
-      <p className={cn('font-heading font-extrabold text-text-primary', numberClassName)}>
-        {prefix}{count.toLocaleString('en-IN')}<span className="text-amber-brand">{suffix}</span>
+      <p
+        className={cn('font-heading font-extrabold text-text-primary tabular-nums', numberClassName)}
+        suppressHydrationWarning
+      >
+        {prefix}{formatCount(count, end)}<span className="text-amber-brand">{suffix}</span>
       </p>
       <p className="font-body text-sm text-text-secondary mt-1">{label}</p>
     </div>

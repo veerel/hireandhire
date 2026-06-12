@@ -1,22 +1,20 @@
 import Link from 'next/link';
-import { Check, ArrowRight, Zap, Users, Building2 } from 'lucide-react';
+import { Check, ArrowRight, Zap, Users, Building2, Star, Globe, TrendingUp, BarChart2, BookOpen, Briefcase } from 'lucide-react';
 import type { Metadata } from 'next';
+import { query } from '@/lib/db';
 import { colors } from '@/lib/theme';
+import { innerPageMetadata } from '@/lib/seo';
+import type { DbPackage, DbPackageFeature } from '@/types';
 
-export const metadata: Metadata = {
-  title: 'Content as a Service (CaaS) | Monthly Content Retainer | HIRE n HIRE',
-  description:
-    'Content on autopilot. HIRE n HIRE\'s CaaS retainer delivers SEO blogs, web copy & more every month — without the briefing overhead. Monthly content writing India.',
-  alternates: { canonical: 'https://hireandhire.in/caas' },
-};
+export const metadata: Metadata = innerPageMetadata['caas'];
 
 const INCLUDED = [
-  { label: 'Word quota',       desc: 'Guaranteed monthly word count across any formats you need.' },
-  { label: 'All formats',      desc: 'Blogs, web copy, product descriptions, email sequences — all covered.' },
-  { label: 'Dedicated writer', desc: 'One writer learns your brand. Consistency, not chaos.' },
-  { label: 'Unlimited revisions', desc: 'Every CaaS plan includes unlimited revision rounds.' },
+  { label: 'Word quota',            desc: 'Guaranteed monthly word count across any formats you need.' },
+  { label: 'All formats',           desc: 'Blogs, web copy, product descriptions, email sequences — all covered.' },
+  { label: 'Dedicated writer',      desc: 'One writer learns your brand. Consistency, not chaos.' },
+  { label: 'Unlimited revisions',   desc: 'Every CaaS plan includes unlimited revision rounds.' },
   { label: 'Monthly strategy call', desc: 'Review rankings, adjust topics, plan next month together.' },
-  { label: 'SEO included',     desc: 'Keyword research, SERP analysis, and meta copy on every piece.' },
+  { label: 'SEO included',          desc: 'Keyword research, SERP analysis, and meta copy on every piece.' },
 ];
 
 const HOW_STEPS = [
@@ -38,92 +36,62 @@ const HOW_STEPS = [
 ];
 
 const FOR_WHO = [
-  {
-    icon: Users,
-    title: 'Agencies',
-    desc: 'White-label content at scale. Serve more clients without hiring more writers. We stay invisible.',
-  },
-  {
-    icon: Building2,
-    title: 'Corporates',
-    desc: 'Replace the unpredictable freelancer mix with one reliable partner that knows your industry.',
-  },
-  {
-    icon: Zap,
-    title: 'Web Builders & SaaS',
-    desc: 'Ship more content faster. Product pages, docs, and SEO blogs without context-switching.',
-  },
+  { icon: Users,      title: 'Marketing Agencies',          desc: 'White-label content at scale. Serve more clients without hiring more writers. We stay invisible.' },
+  { icon: Building2,  title: 'Corporates',                  desc: 'Replace the unpredictable freelancer mix with one reliable partner that knows your industry.' },
+  { icon: Zap,        title: 'Web Builders & SaaS',         desc: 'Ship more content faster. Product pages, docs, and SEO blogs without context-switching.' },
+  { icon: Star,       title: 'Sports Publications',         desc: 'Match reports, post-match analysis, and editorial delivered within 24 hours — on a fixed monthly arrangement.' },
+  { icon: Globe,      title: 'SEO Agencies',                desc: 'Scale client content output without scaling your team. Consistent quality, predictable delivery, white-labelled.' },
+  { icon: TrendingUp, title: 'Content-Heavy Startups',      desc: 'Early-stage companies building organic moats need volume and quality. CaaS gives you both without the hiring risk.' },
+  { icon: BarChart2,  title: 'Investment & Finance Brands', desc: 'Monthly market commentary, investor-facing content, and sector analysis — on brief, on time, every month.' },
+  { icon: BookOpen,   title: 'Study Abroad Consultants',    desc: 'Country guides, university profiles, and scholarship content refreshed each cycle — handled entirely by us.' },
+  { icon: Briefcase,  title: 'Recruitment & Staffing',      desc: 'Employer brand content, candidate-facing blogs, and LinkedIn thought leadership at a fixed monthly cost.' },
 ];
 
-const PLANS = [
-  {
-    name:          'Starter Plus',
-    price:         '₹13,499',
-    period:        'per month',
-    wordRange:     '10,000–15,000 words',
-    pricePerWord:  '₹1.20–1.35 / word',
-    featured:      false,
-    badge:         null,
-    cta:           'Get Started',
-    features: [
-      '10,000–15,000 words/mo',
-      'Up to 3 formats',
-      'Dedicated writer',
-      'Unlimited revisions',
-      '7-day SLA',
-      'Monthly brief call',
-    ],
-  },
-  {
-    name:          'Growth Deck',
-    price:         '₹21,999',
-    period:        'per month',
-    wordRange:     '20,000–25,000 words',
-    pricePerWord:  '₹0.88–1.10 / word',
-    featured:      true,
-    badge:         'Most Popular',
-    cta:           'Start Growing',
-    features: [
-      '20,000–25,000 words/mo',
-      'All formats',
-      'Dedicated senior writer',
-      'Unlimited revisions',
-      '5-day SLA',
-      'Weekly strategy sync',
-    ],
-  },
-  {
-    name:          'Growth Vault',
-    price:         '₹27,999',
-    period:        'per month',
-    wordRange:     'Scalable',
-    pricePerWord:  '<₹0.85 / word',
-    featured:      false,
-    badge:         null,
-    cta:           'Talk to Us',
-    features: [
-      'Scalable word volume',
-      'All formats + white-label',
-      'Dedicated team (2 writers)',
-      'Unlimited revisions',
-      '48hr priority SLA',
-      'Monthly strategy call + report',
-    ],
-  },
-];
+async function getCaaSPlans(): Promise<DbPackage[]> {
+  try {
+    const [plans, features] = await Promise.all([
+      query<DbPackage>("SELECT * FROM packages WHERE is_visible = 1 AND type = 'caas' ORDER BY display_order ASC"),
+      query<DbPackageFeature>('SELECT * FROM package_features ORDER BY sort_order ASC'),
+    ]);
+    return plans.map((p) => ({
+      ...p,
+      features: features.filter((f) => f.package_id === p.id).map((f) => f.feature),
+    }));
+  } catch {
+    return [];
+  }
+}
 
 const COMPARISON = [
-  { feature: 'Per-article pricing', perArticle: true,  caas: false },
-  { feature: 'Monthly word guarantee', perArticle: false, caas: true },
-  { feature: 'Dedicated writer', perArticle: false, caas: true },
-  { feature: 'Priority SLA', perArticle: false, caas: true },
-  { feature: 'Strategy session', perArticle: false, caas: true },
-  { feature: 'White-label ready', perArticle: false, caas: true },
-  { feature: 'Best for one-off pieces', perArticle: true, caas: false },
-  { feature: 'Best for ongoing content', perArticle: false, caas: true },
+  { feature: 'Per-article pricing',           perArticle: true,  caas: false },
+  { feature: 'Predictable monthly output',    perArticle: false, caas: true  },
+  { feature: 'Dedicated writer',              perArticle: false, caas: true  },
+  { feature: 'Priority SLA',                  perArticle: false, caas: true  },
+  { feature: 'Strategy session',              perArticle: false, caas: true  },
+  { feature: 'White-label ready',             perArticle: false, caas: true  },
+  { feature: 'Best for one-off pieces',       perArticle: true,  caas: false },
+  { feature: 'Best for ongoing content',      perArticle: false, caas: true  },
 ];
 
-export default function CaaSPage() {
+const CAAS_RIGHT_FOR = [
+  'You publish content every month without fail',
+  'You need multiple formats — not just blogs',
+  'You want one writer who knows your brand deeply',
+  'Briefing overhead is eating into your team\'s time',
+  'You\'re an agency reselling content to clients',
+  'You want predictable cost per word, not variable invoices',
+];
+
+const PER_ARTICLE_RIGHT_FOR = [
+  'You have a one-off campaign or project',
+  'Your publishing frequency is less than 4 pieces a month',
+  'You\'re testing content before committing to a retainer',
+  'Your content needs are seasonal, not consistent',
+  'You only need a single format — no variety required',
+];
+
+export default async function CaaSPage() {
+  const plans = await getCaaSPlans();
   return (
     <div className="min-h-screen bg-ink-void">
       {/* Hero */}
@@ -210,7 +178,7 @@ export default function CaaSPage() {
         </div>
       </section>
 
-      {/* Who it's for */}
+      {/* Who it's for — CS-01: expanded to 9 cards in scrollable grid */}
       <section className="py-20 bg-ink-void">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
           <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
@@ -220,7 +188,7 @@ export default function CaaSPage() {
             style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}>
             Built for teams that ship content regularly.
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {FOR_WHO.map((item) => {
               const Icon = item.icon;
               return (
@@ -230,7 +198,7 @@ export default function CaaSPage() {
                     style={{ background: colors.amber.faint, border: `1px solid ${colors.border.amber}` }}>
                     <Icon size={18} style={{ color: colors.amber.brand }} />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-text-primary mb-2">{item.title}</h3>
+                  <h3 className="font-display font-bold text-lg text-text-primary mb-2">{item.title}</h3>
                   <p className="font-body text-sm text-text-secondary leading-relaxed">{item.desc}</p>
                 </div>
               );
@@ -239,7 +207,7 @@ export default function CaaSPage() {
         </div>
       </section>
 
-      {/* CaaS vs per-article */}
+      {/* CaaS vs per-article — CS-02: renamed table row */}
       <section className="py-20 bg-ink-deep border-y border-ink-border">
         <div className="max-w-[860px] mx-auto px-5 lg:px-12">
           <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
@@ -283,8 +251,64 @@ export default function CaaSPage() {
         </div>
       </section>
 
+      {/* CS-03 + CS-04: CaaS right-for-you / per-article right-for-you */}
+      <section className="py-20 bg-ink-void">
+        <div className="max-w-[1100px] mx-auto px-5 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* CaaS is right for you */}
+          <div className="rounded-2xl border p-8"
+            style={{ background: colors.ink.raised, borderColor: colors.border.amber }}>
+            <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
+              CaaS is right for you if…
+            </p>
+            <ul className="space-y-3">
+              {CAAS_RIGHT_FOR.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 shrink-0"
+                    style={{ background: colors.emerald.pale }}>
+                    <Check size={11} style={{ color: colors.emerald.brand }} />
+                  </span>
+                  <span className="font-body text-sm text-text-secondary leading-relaxed">{point}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/contact?service=CaaS Retainer"
+              className="inline-flex items-center gap-2 font-heading font-bold text-sm bg-amber-brand hover:bg-amber-burn text-ink-void h-11 px-6 rounded-lg transition-colors mt-8"
+            >
+              Start My Retainer <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          {/* Per-article makes more sense if */}
+          <div className="rounded-2xl border p-8"
+            style={{ background: colors.ink.base, borderColor: colors.ink.border }}>
+            <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-text-muted mb-4">
+              Per-article makes more sense if…
+            </p>
+            <ul className="space-y-3">
+              {PER_ARTICLE_RIGHT_FOR.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <span className="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 shrink-0"
+                    style={{ background: colors.navy.brand + '33', border: `1px solid ${colors.navy.brand}` }}>
+                    <Check size={11} style={{ color: colors.navy.pale }} />
+                  </span>
+                  <span className="font-body text-sm text-text-secondary leading-relaxed">{point}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 font-heading font-bold text-sm border text-text-primary hover:bg-amber-faint h-11 px-6 rounded-lg transition-colors mt-8"
+              style={{ borderColor: colors.border.amber }}
+            >
+              Order Per Article <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* CaaS Plans */}
-      <section className="py-24 bg-ink-void">
+      <section className="py-24 bg-ink-deep border-t border-ink-border">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
           <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
             CaaS Plans
@@ -298,63 +322,60 @@ export default function CaaSPage() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PLANS.map((plan) => (
-              <div
-                key={plan.name}
-                className="relative rounded-2xl p-8 flex flex-col"
-                style={{
-                  background:   plan.featured ? colors.ink.raised : colors.ink.base,
-                  border:       `1px solid ${plan.featured ? colors.amber.brand : colors.border.amber}`,
-                  boxShadow:    plan.featured ? '0 0 60px rgba(232,148,26,0.10)' : 'none',
-                }}
-              >
-                {plan.featured && (
-                  <div className="absolute inset-0 rounded-2xl pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,148,26,0.07) 0%, transparent 70%)' }} />
-                )}
-                {plan.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="font-heading text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full text-ink-void"
-                      style={{ background: colors.amber.brand }}>{plan.badge}</span>
+            {plans.map((plan) => {
+              const featured = Boolean(plan.is_featured);
+              return (
+                <div
+                  key={plan.id}
+                  className="relative rounded-2xl p-8 flex flex-col"
+                  style={{
+                    background: featured ? colors.ink.raised : colors.ink.base,
+                    border:     `1px solid ${featured ? colors.amber.brand : colors.border.amber}`,
+                    boxShadow:  featured ? '0 0 60px rgba(232,148,26,0.10)' : 'none',
+                  }}
+                >
+                  {featured && (
+                    <div className="absolute inset-0 rounded-2xl pointer-events-none"
+                      style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,148,26,0.07) 0%, transparent 70%)' }} />
+                  )}
+                  {plan.badge_text && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                      <span className="font-heading text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full text-ink-void"
+                        style={{ background: colors.amber.brand }}>{plan.badge_text}</span>
+                    </div>
+                  )}
+
+                  <div className="mb-4 pt-2">
+                    <p className="font-heading font-bold text-text-muted text-xs uppercase tracking-widest mb-2">{plan.name}</p>
+                    <p className="font-heading font-black text-text-primary" style={{ fontSize: 40 }}>{plan.price_display}</p>
+                    <p className="font-body text-sm text-text-muted">{plan.price_period}</p>
                   </div>
-                )}
 
-                <div className="mb-4 pt-2">
-                  <p className="font-heading font-bold text-text-muted text-xs uppercase tracking-widest mb-2">{plan.name}</p>
-                  <p className="font-heading font-black text-text-primary" style={{ fontSize: 40 }}>{plan.price}</p>
-                  <p className="font-body text-sm text-text-muted">{plan.period}</p>
+                  <ul className="space-y-2.5 flex-1 mb-7">
+                    {(plan.features ?? []).map((f) => (
+                      <li key={f} className="flex items-start gap-2.5">
+                        <span className="w-4 h-4 rounded-full flex items-center justify-center mt-0.5 shrink-0"
+                          style={{ background: colors.emerald.pale }}>
+                          <Check size={10} style={{ color: colors.emerald.brand }} />
+                        </span>
+                        <span className="font-body text-sm text-text-secondary">{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href="/contact?service=CaaS Retainer"
+                    className={`block text-center w-full font-heading font-bold h-11 leading-[44px] rounded-lg text-sm transition-colors ${
+                      featured
+                        ? 'bg-amber-brand hover:bg-amber-burn text-ink-void'
+                        : 'bg-transparent border text-text-primary hover:bg-amber-faint'
+                    }`}
+                    style={!featured ? { borderColor: colors.border.amber } : {}}>
+                    {plan.cta_text}
+                  </Link>
                 </div>
-
-                <div className="rounded-lg px-3 py-2 mb-5"
-                  style={{ background: colors.amber.faint, border: `1px solid ${colors.border.amber}` }}>
-                  <p className="font-heading font-bold text-xs text-amber-brand">{plan.wordRange}</p>
-                  <p className="font-body text-xs text-text-muted">{plan.pricePerWord}</p>
-                </div>
-
-                <ul className="space-y-2.5 flex-1 mb-7">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5">
-                      <span className="w-4 h-4 rounded-full flex items-center justify-center mt-0.5 shrink-0"
-                        style={{ background: colors.emerald.pale }}>
-                        <Check size={10} style={{ color: colors.emerald.brand }} />
-                      </span>
-                      <span className="font-body text-sm text-text-secondary">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={`/contact?service=CaaS Retainer`}
-                  className={`block text-center w-full font-heading font-bold h-11 leading-[44px] rounded-lg text-sm transition-colors ${
-                    plan.featured
-                      ? 'bg-amber-brand hover:bg-amber-burn text-ink-void'
-                      : 'bg-transparent border text-text-primary hover:bg-amber-faint'
-                  }`}
-                  style={!plan.featured ? { borderColor: colors.border.amber } : {}}>
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <p className="mt-8 text-center font-body text-sm text-text-muted">

@@ -34,13 +34,13 @@ export default function AuthoritySection() {
     <SectionWrapper
       id="results"
       className="py-28"
-      style={{ background: colors.navy.brand }}
+      style={{ background: colors.ink.deep }}
     >
       <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
         {/* Stats row */}
         <FadeChild>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20 pb-20 border-b border-white/10">
-            <StatCounter end={2000000} suffix="+" label="Words delivered" numberClassName="text-4xl" />
+            <StatCounter end={500} suffix="+" label="Websites ranked" numberClassName="text-4xl" />
             <StatCounter end={150} suffix="+" label="Happy clients" numberClassName="text-4xl" />
             <StatCounter end={312} suffix="%" label="Avg ranking improvement" numberClassName="text-4xl" />
             <StatCounter end={98} suffix="%" label="Client retention" numberClassName="text-4xl" />
