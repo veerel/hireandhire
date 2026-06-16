@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 async function getPackages() {
   try {
     const [packages, features] = await Promise.all([
-      query<DbPackage>('SELECT * FROM packages WHERE is_visible = 1 ORDER BY display_order ASC'),
+      query<DbPackage>('SELECT * FROM packages WHERE is_visible = true ORDER BY display_order ASC'),
       query<DbPackageFeature>('SELECT * FROM package_features ORDER BY sort_order ASC'),
     ]);
     const withFeatures = packages.map((p) => ({

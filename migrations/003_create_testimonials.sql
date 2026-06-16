@@ -4,10 +4,10 @@ CREATE TABLE IF NOT EXISTS testimonials (
   author_role     VARCHAR(255),
   author_company  VARCHAR(255),
   quote           TEXT         NOT NULL,
-  rating          TINYINT      NOT NULL DEFAULT 5,
+  rating          SMALLINT     NOT NULL DEFAULT 5,
   avatar_initials VARCHAR(3),
-  is_visible      TINYINT(1)   NOT NULL DEFAULT 1,
+  is_visible      BOOLEAN      NOT NULL DEFAULT TRUE,
   display_order   INT          NOT NULL DEFAULT 0,
-  created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
   CONSTRAINT chk_rating CHECK (rating BETWEEN 1 AND 5)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);

@@ -31,7 +31,7 @@ export async function PUT(
     [author_name?.trim() || null, author_role ?? null, author_company ?? null,
      quote?.trim() || null, rating ? Math.min(5, Math.max(1, rating)) : null,
      avatar_initials ?? null,
-     is_visible != null ? (is_visible ? 1 : 0) : null,
+     is_visible != null ? !!is_visible : null,
      display_order ?? null, id]
   );
   return NextResponse.json({ success: true });

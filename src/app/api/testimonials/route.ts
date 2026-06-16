@@ -6,7 +6,7 @@ import type { DbTestimonial } from '@/types';
 // GET /api/testimonials — public, visible only, ordered
 export async function GET() {
   const testimonials = await query<DbTestimonial>(
-    'SELECT * FROM testimonials WHERE is_visible = 1 ORDER BY display_order ASC, created_at DESC'
+    'SELECT * FROM testimonials WHERE is_visible = true ORDER BY display_order ASC, created_at DESC'
   );
   return NextResponse.json({ testimonials });
 }
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
      VALUES (?,?,?,?,?,?,?,?,?)`,
     [id, author_name.trim(), author_role || null, author_company || null,
      quote.trim(), Math.min(5, Math.max(1, rating || 5)),
-     avatar_initials || null, is_visible ? 1 : 0, display_order ?? 0]
+     avatar_initials || null, !!is_visible, display_order ?? 0]
   );
   return NextResponse.json({ id }, { status: 201 });
 }

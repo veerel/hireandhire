@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
     params.push(status);
   }
   if (search) {
-    conditions.push('(name LIKE ? OR email LIKE ?)');
+    conditions.push('(name ILIKE ? OR email ILIKE ?)');
     params.push(`%${search}%`, `%${search}%`);
   }
 

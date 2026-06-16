@@ -127,9 +127,17 @@ export default function EnquiriesPage() {
         <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
           <DialogContent className="bg-ink-base border-ink-border max-w-lg">
             <DialogHeader>
-              <DialogTitle className="font-display font-bold text-text-primary">
-                {selected?.name}
-              </DialogTitle>
+              <div className="flex items-center gap-3">
+                <DialogTitle className="font-display font-bold text-text-primary">
+                  {selected?.name}
+                </DialogTitle>
+                {selected && (
+                  <span className="font-heading text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded"
+                    style={BADGE_STYLE[selected.status] ?? BADGE_STYLE.archived}>
+                    {selected.status}
+                  </span>
+                )}
+              </div>
             </DialogHeader>
             {selected && (
               <div className="space-y-4">
@@ -145,14 +153,28 @@ export default function EnquiriesPage() {
                     <p className="font-body text-sm text-text-secondary leading-relaxed bg-ink-raised rounded-lg p-3">{selected.message}</p>
                   </div>
                 )}
-                <div className="flex gap-2 flex-wrap">
-                  {['read', 'replied', 'archived'].map((s) => (
-                    <button key={s} onClick={() => updateStatus(selected.id!, s)}
-                      className="font-heading text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded border transition-all hover:opacity-80"
-                      style={{ borderColor: colors.ink.border, color: colors.text.muted }}>
-                      Mark as {s}
-                    </button>
-                  ))}
+                <div className="pt-1 border-t" style={{ borderColor: colors.border.dark }}>
+                  <p className="font-heading text-[10px] text-text-muted uppercase tracking-widest mb-2">Status</p>
+                  <div className="flex gap-2 flex-wrap">
+                    {(['read', 'replied', 'archived'] as const).map((s) => {
+                      const isActive = selected.status === s;
+                      const activeStyle = BADGE_STYLE[s];
+                      return (
+                        <button
+                          key={s}
+                          onClick={() => updateStatus(selected.id!, s)}
+                          className="font-heading text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded border transition-all"
+                          style={
+                            isActive
+                              ? { background: activeStyle.bg, borderColor: activeStyle.color, color: activeStyle.color }
+                              : { background: 'transparent', borderColor: colors.border.dark, color: colors.text.muted }
+                          }
+                        >
+                          {isActive ? `✓ ${s}` : `Mark as ${s}`}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}

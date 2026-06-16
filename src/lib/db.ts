@@ -1,26 +1,29 @@
-import mysql from 'mysql2/promise';
-import type { RowDataPacket } from 'mysql2';
+import { Pool } from '@neondatabase/serverless';
 
-// Lazy-initialised pool — never created at module evaluation time so Vercel
-// build-time imports don't crash when DATABASE_URL isn't set yet.
-let _pool: mysql.Pool | null = null;
+let _pool: Pool | null = null;
 
-function getPool(): mysql.Pool {
+function getPool(): Pool {
   if (!_pool) {
     if (!process.env.DATABASE_URL) {
       throw new Error('DATABASE_URL environment variable is not set.');
     }
-    _pool = mysql.createPool(process.env.DATABASE_URL);
+    _pool = new Pool({ connectionString: process.env.DATABASE_URL });
   }
   return _pool;
+}
+
+// Converts MySQL-style ? placeholders to PostgreSQL $1, $2, $3...
+function toPostgres(sql: string): string {
+  let i = 0;
+  return sql.replace(/\?/g, () => `$${++i}`);
 }
 
 export const query = async <T = unknown>(
   sql: string,
   params?: unknown[]
 ): Promise<T[]> => {
-  const [rows] = await getPool().query<(T & RowDataPacket)[]>(sql, params);
-  return rows as T[];
+  const result = await getPool().query(toPostgres(sql), params);
+  return result.rows as T[];
 };
 
 export const queryOne = async <T = unknown>(

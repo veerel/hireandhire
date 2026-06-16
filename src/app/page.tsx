@@ -23,10 +23,10 @@ async function getHomeData() {
   try {
     const [testimonials, packages, features] = await Promise.all([
       query<DbTestimonial>(
-        'SELECT * FROM testimonials WHERE is_visible = 1 ORDER BY display_order ASC, created_at DESC'
+        'SELECT * FROM testimonials WHERE is_visible = true ORDER BY display_order ASC, created_at DESC'
       ),
       query<DbPackage>(
-        "SELECT * FROM packages WHERE is_visible = 1 AND type = 'blog' ORDER BY display_order ASC LIMIT 3"
+        "SELECT * FROM packages WHERE is_visible = true AND type = 'blog' ORDER BY display_order ASC LIMIT 3"
       ),
       query<DbPackageFeature>(
         'SELECT * FROM package_features ORDER BY sort_order ASC'

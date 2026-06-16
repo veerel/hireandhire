@@ -3,13 +3,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import AdminLayoutComp from '@/components/admin/AdminLayout';
 import RichTextEditor from '@/components/admin/RichTextEditor';
-import SeoPanel from '@/components/admin/SeoPanel';
+import GooglePreview from '@/components/admin/SeoPanel';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
-import { Plus, Edit, Trash2, ArrowLeft, Loader2 } from 'lucide-react';
+import { Plus, Edit, Trash2, ArrowLeft, Loader2, ImagePlus, X } from 'lucide-react';
+import Image from 'next/image';
 import { formatDate, slugify } from '@/lib/utils';
 import { colors } from '@/lib/theme';
 import type { DbBlog } from '@/types';
@@ -36,8 +37,9 @@ export default function BlogsAdminPage() {
   const [blogs, setBlogs] = useState<DbBlog[]>([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState<BlogForm>(EMPTY);
-  const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState('');
+  const [saving, setSaving]     = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [msg, setMsg]           = useState('');
 
   const loadBlogs = useCallback(async () => {
     setLoading(true);
@@ -63,11 +65,14 @@ export default function BlogsAdminPage() {
     setView('edit'); setMsg('');
   }
 
+  function stripHtml(html: string): string {
+    return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  }
+
   function updateField(key: string, value: string) {
     setForm((f) => {
       const next = { ...f, [key]: value };
       if (key === 'title' && !f.id) next.slug = slugify(value);
-      if (key === 'title' && !f.seo_title) next.seo_title = value;
       return next;
     });
   }
@@ -75,15 +80,35 @@ export default function BlogsAdminPage() {
   async function save() {
     setSaving(true); setMsg('');
     try {
+      const payload = {
+        ...form,
+        seo_title: form.title,
+        seo_description: stripHtml(form.body_html).slice(0, 160),
+      };
       const method = form.id ? 'PUT' : 'POST';
       const url = form.id ? `/api/blogs/${form.id}` : '/api/blogs';
       const res = await fetch(url, {
-        method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form),
+        method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
       });
       if (!res.ok) { const d = await res.json(); setMsg(d.error || 'Save failed.'); return; }
       setMsg('Saved!'); await loadBlogs();
       setTimeout(() => setView('list'), 800);
     } finally { setSaving(false); }
+  }
+
+  async function uploadImage(file: File) {
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: fd });
+      const text = await res.text();
+      const data = text ? JSON.parse(text) : {};
+      if (!res.ok) { setMsg(data.error || 'Upload failed.'); return; }
+      updateField('cover_image_url', data.url);
+    } catch {
+      setMsg('Upload failed. Please try again.');
+    } finally { setUploading(false); }
   }
 
   async function deleteBlog(id: string) {
@@ -112,6 +137,23 @@ export default function BlogsAdminPage() {
                   placeholder="Post title…" className="bg-ink-raised border-ink-border text-text-primary focus-visible:ring-amber-brand h-11 font-display font-bold text-base" />
               </div>
 
+              <div className="space-y-1.5">
+                <Label className="font-heading text-xs uppercase tracking-widest text-text-muted">URL</Label>
+                <div className="flex items-center h-10 rounded-md border overflow-hidden"
+                  style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
+                  <span className="px-3 font-body text-xs text-text-muted border-r shrink-0 h-full flex items-center"
+                    style={{ borderColor: colors.ink.border }}>
+                    hireandhire.in/blog/
+                  </span>
+                  <input
+                    value={form.slug}
+                    onChange={(e) => updateField('slug', e.target.value)}
+                    placeholder="post-slug"
+                    className="flex-1 px-3 bg-transparent font-body text-sm text-text-primary outline-none"
+                  />
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label className="font-heading text-xs uppercase tracking-widest text-text-muted">Category</Label>
@@ -129,9 +171,36 @@ export default function BlogsAdminPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="font-heading text-xs uppercase tracking-widest text-text-muted">Cover Image URL</Label>
-                <Input value={form.cover_image_url} onChange={(e) => updateField('cover_image_url', e.target.value)}
-                  placeholder="https://…" className="bg-ink-raised border-ink-border text-text-primary focus-visible:ring-amber-brand h-10" />
+                <Label className="font-heading text-xs uppercase tracking-widest text-text-muted">Cover Image</Label>
+                {form.cover_image_url ? (
+                  <div className="relative rounded-lg overflow-hidden border" style={{ borderColor: colors.ink.border }}>
+                    <Image
+                      src={form.cover_image_url} alt="Cover"
+                      width={800} height={400}
+                      className="w-full h-48 object-cover"
+                    />
+                    <button
+                      onClick={() => updateField('cover_image_url', '')}
+                      className="absolute top-2 right-2 rounded-full p-1 transition-colors"
+                      style={{ background: colors.ink.void, color: colors.text.muted }}
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                ) : (
+                  <label
+                    className="flex flex-col items-center justify-center gap-2 h-36 rounded-lg border-2 border-dashed cursor-pointer transition-colors hover:border-amber-brand"
+                    style={{ borderColor: colors.border.dark, background: colors.ink.raised }}
+                  >
+                    {uploading ? (
+                      <><Loader2 size={20} className="animate-spin text-text-muted" /><span className="font-body text-xs text-text-muted">Uploading…</span></>
+                    ) : (
+                      <><ImagePlus size={20} className="text-text-muted" /><span className="font-body text-xs text-text-muted">Click to upload cover image</span><span className="font-body text-[10px] text-text-muted opacity-60">JPEG, PNG, WebP — max 5 MB</span></>
+                    )}
+                    <input type="file" accept="image/*" className="hidden"
+                      onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadImage(f); }} />
+                  </label>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -160,10 +229,10 @@ export default function BlogsAdminPage() {
                 </Button>
               </div>
 
-              <SeoPanel
-                seoTitle={form.seo_title} seoDescription={form.seo_description}
-                focusKeyword={form.focus_keyword} slug={form.slug}
-                onChange={updateField}
+              <GooglePreview
+                title={form.title}
+                slug={form.slug}
+                bodyHtml={form.body_html}
               />
             </div>
           </div>

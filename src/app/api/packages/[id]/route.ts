@@ -44,8 +44,8 @@ export async function PUT(
       updated_at    = NOW()
      WHERE id = ?`,
     [name?.trim() || null, price_display?.trim() || null, price_period || null,
-     is_featured != null ? (is_featured ? 1 : 0) : null,
-     is_visible  != null ? (is_visible  ? 1 : 0) : null,
+     is_featured != null ? !!is_featured : null,
+     is_visible  != null ? !!is_visible  : null,
      badge_text ?? null, cta_text || null, display_order ?? null, id]
   );
 

@@ -6,7 +6,7 @@ import type { DbPackage, DbPackageFeature } from '@/types';
 // GET /api/packages — public, visible packages with features; ?type=blog|caas
 export async function GET(request: NextRequest) {
   const type = new URL(request.url).searchParams.get('type');
-  const where = type ? 'WHERE is_visible = 1 AND type = ?' : 'WHERE is_visible = 1';
+  const where = type ? 'WHERE is_visible = true AND type = ?' : 'WHERE is_visible = true';
   const params = type ? [type] : [];
 
   const [packages, features] = await Promise.all([
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     `INSERT INTO packages (id, name, type, price_display, price_period, is_featured, is_visible, badge_text, cta_text, display_order)
      VALUES (?,?,?,?,?,?,?,?,?,?)`,
     [id, name.trim(), type || 'blog', price_display.trim(), price_period || 'per month',
-     is_featured ? 1 : 0, is_visible !== false ? 1 : 0,
+     !!is_featured, is_visible !== false,
      badge_text || null, cta_text || 'Get Started', display_order ?? 0]
   );
 

@@ -50,7 +50,7 @@ const FOR_WHO = [
 async function getCaaSPlans(): Promise<DbPackage[]> {
   try {
     const [plans, features] = await Promise.all([
-      query<DbPackage>("SELECT * FROM packages WHERE is_visible = 1 AND type = 'caas' ORDER BY display_order ASC"),
+      query<DbPackage>("SELECT * FROM packages WHERE is_visible = true AND type = 'caas' ORDER BY display_order ASC"),
       query<DbPackageFeature>('SELECT * FROM package_features ORDER BY sort_order ASC'),
     ]);
     return plans.map((p) => ({
