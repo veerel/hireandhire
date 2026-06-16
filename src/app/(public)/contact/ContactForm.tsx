@@ -3,7 +3,7 @@
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Send, CheckCircle, Mail, ExternalLink } from 'lucide-react';
+import { Send, CheckCircle, Mail, ExternalLink, Phone } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -215,12 +215,17 @@ function ContactFormInner() {
               <h3 className="font-heading font-bold text-sm uppercase tracking-widest text-text-primary">
                 Reach us directly
               </h3>
+              <a href="tel:+919791011174"
+                className="flex items-center gap-3 font-body text-sm text-text-secondary hover:text-amber-brand transition-colors">
+                <Phone size={15} style={{ color: colors.amber.brand }} />
+                +91-97910 11174
+              </a>
               <a href="mailto:hello@hireandhire.in"
                 className="flex items-center gap-3 font-body text-sm text-text-secondary hover:text-amber-brand transition-colors">
                 <Mail size={15} style={{ color: colors.amber.brand }} />
                 hello@hireandhire.in
               </a>
-              <a href="https://linkedin.com/company/hireandhire" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.linkedin.com/company/hire-and-hire" target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-3 font-body text-sm text-text-secondary hover:text-amber-brand transition-colors">
                 <ExternalLink size={15} style={{ color: colors.amber.brand }} />
                 LinkedIn — HIRE n HIRE

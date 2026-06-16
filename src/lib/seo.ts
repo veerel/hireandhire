@@ -166,7 +166,7 @@ export const organizationSchema = {
     addressCountry: 'IN',
   },
   sameAs: [
-    'https://linkedin.com/company/hireandhire',
+    'https://www.linkedin.com/company/hire-and-hire',
     'https://instagram.com/hireandhire',
   ],
 };

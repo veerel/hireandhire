@@ -6,13 +6,14 @@ import { useSearchParams } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Eye, EyeOff } from 'lucide-react';
 
 function LoginForm() {
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [error,    setError]    = useState('');
   const [loading,  setLoading]  = useState(false);
+  const [showPwd,  setShowPwd]  = useState(false);
 
   const searchParams = useSearchParams();
   const callbackUrl  = searchParams.get('callbackUrl') ?? '/admin/dashboard';
@@ -80,8 +81,7 @@ function LoginForm() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@hireandhire.in"
-                className="bg-ink-raised border-ink-border text-text-primary placeholder:text-text-secondary/50 focus-visible:ring-amber-brand focus-visible:border-amber-brand h-11"
+                className="bg-ink-raised border-ink-border text-text-primary focus-visible:ring-amber-brand focus-visible:border-amber-brand h-11"
               />
             </div>
 
@@ -92,16 +92,25 @@ function LoginForm() {
               >
                 Password
               </Label>
-              <Input
-                id="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="bg-ink-raised border-ink-border text-text-primary placeholder:text-text-secondary/50 focus-visible:ring-amber-brand focus-visible:border-amber-brand h-11"
-              />
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPwd ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="bg-ink-raised border-ink-border text-text-primary focus-visible:ring-amber-brand focus-visible:border-amber-brand h-11 pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPwd((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary transition-colors"
+                  tabIndex={-1}
+                >
+                  {showPwd ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
+              </div>
             </div>
 
             {error && (

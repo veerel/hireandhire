@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Phone } from 'lucide-react';
 
 const SERVICES = [
   { href: '/services/blog-writing',         label: 'Blog Writing' },
@@ -92,6 +93,13 @@ export default function Footer() {
               ))}
             </ul>
             <div className="mt-6">
+              <p className="font-heading text-xs font-bold uppercase tracking-widest text-amber-brand mb-2">
+                Phone
+              </p>
+              <a href="tel:+919791011174"
+                className="font-body text-sm text-text-secondary hover:text-amber-brand transition-colors block mb-4">
+                +91-97910 11174
+              </a>
               <p className="font-heading text-xs font-bold uppercase tracking-widest text-amber-brand mb-2">
                 Email
               </p>
