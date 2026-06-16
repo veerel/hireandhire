@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = blogIndexMetadata;
 
-const CATEGORIES = ['All', 'SEO', 'Strategy', 'Writing', 'Case Study', 'CaaS'];
+const CATEGORIES = ['All', 'SEO', 'Strategy', 'Writing', 'CaaS'];
 
 async function getBlogs(): Promise<DbBlog[]> {
   try {

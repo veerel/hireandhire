@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   title: 'HIRE n HIRE — Content Writing Agency',
   description:
     "HIRE n HIRE is India's dedicated content writing agency. We write SEO blogs, web copy, white papers & CaaS retainers for corporates, agencies & web builders.",
+  icons: {
+    icon: '/images/logo.jpg',
+    apple: '/images/logo.jpg',
+  },
 };
 
 export default function RootLayout({

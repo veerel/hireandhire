@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
-import { animation } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
 interface StatCounterProps {
@@ -12,10 +11,10 @@ interface StatCounterProps {
   label: string;
   className?: string;
   numberClassName?: string;
+  immediate?: boolean; // start on mount without waiting for scroll
 }
 
 function formatCount(n: number, end: number): string {
-  // Abbreviate large numbers so the element width stays stable
   if (end >= 1_000_000) {
     const m = n / 1_000_000;
     return m >= 1 ? m.toFixed(1).replace('.0', '') + 'M' : Math.round(n / 1_000) + 'K';
@@ -24,6 +23,8 @@ function formatCount(n: number, end: number): string {
   return String(n);
 }
 
+const DURATION = 2800; // ms — slower, smoother
+
 export default function StatCounter({
   end,
   suffix = '',
@@ -31,25 +32,35 @@ export default function StatCounter({
   label,
   className,
   numberClassName,
+  immediate = false,
 }: StatCounterProps) {
   const [count, setCount] = useState(0);
   const ref      = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
+  const isInView = useInView(ref, { once: true, margin: '0px' });
   const started  = useRef(false);
 
+  const shouldStart = immediate ? true : isInView;
+
   useEffect(() => {
-    if (!isInView || started.current) return;
+    if (!shouldStart || started.current) return;
     started.current = true;
-    const duration  = animation.counterDuration * 1000;
-    const startTime = performance.now();
-    function easeOut(t: number) { return 1 - Math.pow(1 - t, 3); }
-    function tick(now: number) {
-      const p = Math.min((now - startTime) / duration, 1);
-      setCount(Math.round(easeOut(p) * end));
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }, [isInView, end]);
+
+    // Small initial delay so the page finishes painting before counting starts
+    const delay = immediate ? 400 : 0;
+
+    const timer = setTimeout(() => {
+      const startTime = performance.now();
+      function easeOut(t: number) { return 1 - Math.pow(1 - t, 3); }
+      function tick(now: number) {
+        const p = Math.min((now - startTime) / DURATION, 1);
+        setCount(Math.round(easeOut(p) * end));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [shouldStart, end, immediate]);
 
   return (
     <div ref={ref} className={cn('text-center', className)}>

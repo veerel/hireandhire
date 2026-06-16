@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { colors } from '@/lib/theme';
 
 const FORMATS = [
@@ -45,12 +45,25 @@ export default function DeliverySlideshow() {
             style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}>
             Every format we deliver.
           </h2>
-          <button
-            onClick={() => scrollTo(Math.min(active + 1, FORMATS.length - 1))}
-            className="hidden md:flex items-center gap-1.5 font-heading text-xs font-bold text-amber-brand hover:text-amber-light transition-colors shrink-0 mb-1"
-          >
-            Next <ChevronRight size={14} />
-          </button>
+          <div className="hidden md:flex items-center gap-3 mb-1 shrink-0">
+            <button
+              onClick={() => scrollTo(Math.max(active - 1, 0))}
+              disabled={active === 0}
+              className="flex items-center gap-1 font-heading text-xs font-bold transition-colors disabled:opacity-30"
+              style={{ color: active === 0 ? 'inherit' : 'var(--color-amber-brand)' }}
+            >
+              <ChevronLeft size={14} /> Prev
+            </button>
+            <span className="font-body text-xs text-text-muted">{active + 1} / {FORMATS.length}</span>
+            <button
+              onClick={() => scrollTo(Math.min(active + 1, FORMATS.length - 1))}
+              disabled={active === FORMATS.length - 1}
+              className="flex items-center gap-1 font-heading text-xs font-bold transition-colors disabled:opacity-30"
+              style={{ color: active === FORMATS.length - 1 ? 'inherit' : 'var(--color-amber-brand)' }}
+            >
+              Next <ChevronRight size={14} />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable track */}

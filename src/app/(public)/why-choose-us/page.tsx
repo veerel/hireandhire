@@ -19,20 +19,6 @@ const COMPARISON = [
   { feature: 'White-label',         hnh: '✓',           freelancer: '✗',          agency: 'Rare' },
 ];
 
-const CLIENTS = [
-  {
-    title: 'Corporates',
-    desc: 'Internal comms, thought leadership, and SEO content for mid-to-large businesses with regular publishing needs. We handle the content calendar so your team focuses on strategy.',
-  },
-  {
-    title: 'Marketing Agencies',
-    desc: 'White-label content for agencies that need reliable writers without the overhead. Seamless delivery, your branding, no attribution required.',
-  },
-  {
-    title: 'Web Builders & SaaS',
-    desc: 'Product pages, onboarding docs, blog content, and case studies for digital products. We understand web audiences and conversion-first writing.',
-  },
-];
 
 export default function WhyChooseUsPage() {
   return (
@@ -51,7 +37,7 @@ export default function WhyChooseUsPage() {
             <span className="text-amber-brand italic">A partner.</span>
           </h1>
           <p className="font-body text-lg text-text-secondary max-w-xl">
-            Most &ldquo;content agencies&rdquo; write blogs on the side. We write content full-time —
+            Most &ldquo;full-service digital agencies&rdquo; write blogs on the side. We write content full-time —
             which means we&rsquo;re just better at it.
           </p>
         </div>
@@ -115,37 +101,15 @@ export default function WhyChooseUsPage() {
         </div>
       </section>
 
-      {/* Who we work with */}
-      <section className="py-20 bg-ink-void">
-        <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
-          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
-            Our Clients
-          </p>
-          <h2 className="font-display font-black text-text-primary mb-10"
-            style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}>
-            Who we work with.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CLIENTS.map((c) => (
-              <div key={c.title} className="rounded-xl border p-7"
-                style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
-                <h3 className="font-display font-bold text-xl text-text-primary mb-3">{c.title}</h3>
-                <p className="font-body text-sm text-text-secondary leading-relaxed">{c.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Industries We Write For — WC-03 */}
+      {/* Who we write for — merged clients + industries */}
       <section className="py-20 bg-ink-deep border-y border-ink-border">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
           <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
-            Industries We Write For
+            Who We Write For
           </p>
           <h2 className="font-display font-black text-text-primary mb-10"
             style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}>
-            Deep expertise. Any vertical.
+            Every industry. Every brief.
           </h2>
           <IndustryGrid />
         </div>

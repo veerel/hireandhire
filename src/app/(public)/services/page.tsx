@@ -144,7 +144,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CaaS promo strip */}
-      <section className="py-16 border-y border-ink-border" style={{ background: colors.navy.brand }}>
+      <section className="py-16 border-y border-ink-border" style={{ background: colors.ink.raised }}>
         <div className="max-w-[1100px] mx-auto px-5 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-2">

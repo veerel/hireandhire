@@ -20,9 +20,7 @@ const COMPANY = [
 ];
 
 const SOCIAL = [
-  { href: 'https://linkedin.com/company/hireandhire', label: 'LinkedIn' },
-  { href: 'https://instagram.com/hireandhire',        label: 'Instagram' },
-  { href: 'https://twitter.com/hireandhire',          label: 'Twitter / X' },
+  { href: 'https://www.linkedin.com/company/hire-and-hire', label: 'LinkedIn' },
 ];
 
 export default function Footer() {
@@ -97,9 +95,13 @@ export default function Footer() {
               <p className="font-heading text-xs font-bold uppercase tracking-widest text-amber-brand mb-2">
                 Email
               </p>
-              <a href="mailto:hello@hireandhire.in"
-                className="font-body text-sm text-text-secondary hover:text-amber-brand transition-colors">
-                hello@hireandhire.in
+              <a href="mailto:sales@hireandhire.in"
+                className="font-body text-sm text-text-secondary hover:text-amber-brand transition-colors block mb-1">
+                sales@hireandhire.in
+              </a>
+              <a href="mailto:nitish@hireandhire.in"
+                className="font-body text-xs text-text-muted hover:text-amber-brand transition-colors block">
+                nitish@hireandhire.in <span className="text-amber-brand/60">(priority)</span>
               </a>
             </div>
           </div>

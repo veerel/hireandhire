@@ -105,11 +105,11 @@ export default function HeroSection() {
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }}
           className="flex flex-wrap items-center gap-8 md:gap-14 mb-10">
-          <StatCounter end={2000000} suffix="+" label="Words delivered" numberClassName="text-3xl md:text-4xl" />
+          <StatCounter end={2000000} suffix="+" label="Words delivered" numberClassName="text-3xl md:text-4xl" immediate />
           <div className="hidden md:block w-px h-10 bg-ink-border" />
-          <StatCounter end={150} suffix="+" label="Happy clients" numberClassName="text-3xl md:text-4xl" />
+          <StatCounter end={150} suffix="+" label="Happy clients" numberClassName="text-3xl md:text-4xl" immediate />
           <div className="hidden md:block w-px h-10 bg-ink-border" />
-          <StatCounter end={312} suffix="%" label="Avg ranking improvement" numberClassName="text-3xl md:text-4xl" />
+          <StatCounter end={312} suffix="%" label="Avg ranking improvement" numberClassName="text-3xl md:text-4xl" immediate />
         </motion.div>
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.55 }}>
