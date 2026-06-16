@@ -59,14 +59,4 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: {
     signIn: '/admin/login',
   },
-
-  cookies: {
-    sessionToken: {
-      options: {
-        httpOnly: true,
-        secure:   process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-      },
-    },
-  },
 });

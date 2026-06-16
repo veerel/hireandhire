@@ -3,6 +3,7 @@ import type { NextAuthConfig } from 'next-auth';
 // Edge-compatible config — no DB imports, no Node.js modules
 // Used by middleware only. Full config with Credentials provider is in auth.ts
 export const authConfig: NextAuthConfig = {
+  secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
   pages: {
     signIn: '/admin/login',
   },
