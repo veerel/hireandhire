@@ -11,7 +11,7 @@ const PPW_TIERS: DbPackage[] = [
   {
     id: 'ppw-standard', name: 'Standard', type: 'blog',
     price_display: '₹1.25', price_period: 'per word',
-    is_featured: 0, is_visible: 1, badge_text: null, cta_text: 'Order Now', display_order: 0,
+    is_featured: false, is_visible: true, badge_text: null, cta_text: 'Order Now', display_order: 0,
     features: [
       'Any content format',
       '3-stage quality review',
@@ -25,7 +25,7 @@ const PPW_TIERS: DbPackage[] = [
   {
     id: 'ppw-premium', name: 'Premium', type: 'blog',
     price_display: '₹1.50', price_period: 'per word',
-    is_featured: 1, is_visible: 1, badge_text: 'Best Quality', cta_text: 'Start Writing', display_order: 1,
+    is_featured: true, is_visible: true, badge_text: 'Best Quality', cta_text: 'Start Writing', display_order: 1,
     features: [
       'Any content format',
       '3-stage quality review',
@@ -40,7 +40,7 @@ const PPW_TIERS: DbPackage[] = [
   {
     id: 'ppw-volume', name: 'Volume', type: 'blog',
     price_display: '₹1.00', price_period: 'per word',
-    is_featured: 0, is_visible: 1, badge_text: null, cta_text: 'Talk to Us', display_order: 2,
+    is_featured: false, is_visible: true, badge_text: null, cta_text: 'Talk to Us', display_order: 2,
     features: [
       'Any content format',
       '3-stage quality review',

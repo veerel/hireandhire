@@ -58,7 +58,7 @@ export interface DbTestimonial {
   quote: string;
   rating: number;
   avatar_initials: string | null;
-  is_visible: number;
+  is_visible: boolean;
   display_order: number;
   created_at: Date;
 }
@@ -69,8 +69,8 @@ export interface DbPackage {
   type: 'blog' | 'caas';
   price_display: string;
   price_period: string;
-  is_featured: number;
-  is_visible: number;
+  is_featured: boolean;
+  is_visible: boolean;
   badge_text: string | null;
   cta_text: string;
   display_order: number;
