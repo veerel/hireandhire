@@ -177,7 +177,7 @@ export const localBusinessSchema = {
   name: SITE_NAME,
   description: 'Dedicated content writing agency for corporates, marketing agencies and web builders.',
   url: SITE_URL,
-  email: 'hello@hireandhire.in',
+  email: 'sales@hireandhire.in',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chennai',

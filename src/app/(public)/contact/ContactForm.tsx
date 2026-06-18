@@ -220,10 +220,10 @@ function ContactFormInner() {
                 <Phone size={15} style={{ color: colors.amber.brand }} />
                 +91-97910 11174
               </a>
-              <a href="mailto:hello@hireandhire.in"
+              <a href="mailto:sales@hireandhire.in"
                 className="flex items-center gap-3 font-body text-sm text-text-secondary hover:text-amber-brand transition-colors">
                 <Mail size={15} style={{ color: colors.amber.brand }} />
-                hello@hireandhire.in
+                sales@hireandhire.in
               </a>
               <a href="https://www.linkedin.com/company/hire-and-hire" target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-3 font-body text-sm text-text-secondary hover:text-amber-brand transition-colors">
