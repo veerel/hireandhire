@@ -139,15 +139,7 @@ export default async function ProofPage() {
                 className="group rounded-xl border p-5 overflow-hidden relative cursor-default"
                 style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
               >
-                {/* Blurred Google result mock */}
-                <div className="filter blur-sm group-hover:blur-none transition-all duration-500">
-                  <p className="font-body text-xs text-text-muted mb-2">google.com &rsaquo; client domain</p>
-                  <div className="w-3/4 h-3 rounded bg-ink-border mb-2" />
-                  <div className="w-full h-2.5 rounded bg-ink-border mb-1" />
-                  <div className="w-2/3 h-2.5 rounded bg-ink-border" />
-                </div>
-
-                {/* Position badge */}
+                {/* Position badge — always visible */}
                 <div className="absolute top-3 right-3">
                   <span
                     className="font-heading font-black text-sm px-2.5 py-1 rounded-full"
@@ -157,12 +149,20 @@ export default async function ProofPage() {
                   </span>
                 </div>
 
-                {/* Keyword + delta */}
-                <div className="mt-3 pt-3 border-t border-ink-border">
-                  <p className="font-body text-xs text-text-muted group-hover:text-text-secondary transition-colors line-clamp-1">
+                {/* Blurred section — keyword revealed on hover */}
+                <div className="filter blur-sm group-hover:blur-none transition-all duration-500">
+                  <p className="font-body text-xs text-text-muted mb-2">google.com &rsaquo; client domain</p>
+                  <div className="w-3/4 h-3 rounded bg-ink-border mb-3" />
+                  <p className="font-body text-sm font-medium text-text-primary line-clamp-2 leading-snug pr-8">
                     &ldquo;{entry.keyword}&rdquo;
                   </p>
-                  <p className="font-heading text-xs font-bold mt-1" style={{ color: colors.emerald.brand }}>
+                  <div className="w-full h-2 rounded bg-ink-border mt-3 mb-1" />
+                  <div className="w-2/3 h-2 rounded bg-ink-border" />
+                </div>
+
+                {/* Delta — always visible */}
+                <div className="mt-3 pt-3 border-t border-ink-border">
+                  <p className="font-heading text-xs font-bold" style={{ color: colors.emerald.brand }}>
                     ↑{entry.delta} positions
                   </p>
                 </div>
