@@ -87,15 +87,13 @@ export default function AdminSidebar({ unreadEnquiries = 0 }: AdminSidebarProps)
       {/* Bottom */}
       <div className="px-3 py-4 border-t" style={{ borderColor: colors.ink.border }}>
         <NavLink href="/admin/settings" icon={Settings} label="Settings" />
-        <a
-          href="/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          onClick={() => signOut({ callbackUrl: `${window.location.origin}/` })}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-heading text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-ink-raised transition-all mt-1"
         >
           <ExternalLink size={16} />
           Return to Website
-        </a>
+        </button>
         <button
           onClick={() => signOut({ callbackUrl: '/admin/login' })}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg font-heading text-sm font-medium text-text-secondary hover:text-red-400 hover:bg-red-950/20 transition-all mt-1"
