@@ -153,12 +153,12 @@ export default function PricingTabs({ blogPackages, caasPlans }: Props) {
         }}
       >
         {featured && (
-          <div className="absolute inset-0 rounded-2xl pointer-events-none"
+          <div className="hover-keep absolute inset-0 rounded-2xl pointer-events-none"
             style={{ background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${colors.amber.faint} 0%, transparent 70%)` }} />
         )}
         {plan.badge_text && (
           <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-            <span className="font-heading text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full text-ink-void"
+            <span className="hover-keep font-heading text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full text-on-brand-text ring-2 ring-on-brand-text"
               style={{ background: colors.amber.brand }}>{plan.badge_text}</span>
           </div>
         )}

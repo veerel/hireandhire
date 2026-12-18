@@ -16,6 +16,8 @@ export const colors = {
     glow:   'rgba(0,94,208,0.12)',
     faint:  'rgba(0,94,208,0.06)',
     shadow: 'rgba(0,94,208,0.22)',
+    fill:   '#005ED0',               // card hover fill (= brand)
+    fillShadow: 'rgba(0,94,208,0.55)',
     pale:   '#E8F1FD',
   },
   navy: {

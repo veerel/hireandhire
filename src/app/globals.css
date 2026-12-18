@@ -14,6 +14,8 @@
   --amber-glow:   rgba(0, 94, 208, 0.12);
   --amber-faint:  rgba(0, 94, 208, 0.06);
   --amber-shadow: rgba(0, 94, 208, 0.22);
+  --brand-fill:   #005ED0;
+  --brand-fill-shadow: rgba(0, 94, 208, 0.55);
   --amber-pale:   #E8F1FD;
 
   /* Navy */
@@ -177,18 +179,61 @@
   }
 }
 
-/* ─── Card hover (brand blue) ───────────────────────────────────────
-   Shared hover for every content card on the site. Unlayered so it wins
-   over Tailwind transition utilities; !important beats inline borderColor /
-   boxShadow set on some cards. Uses `translate` (not transform) so it does
-   not fight Framer Motion's inline transform. */
+/* ─── Card hover (brand blue fill) ──────────────────────────────────
+   Shared hover for every content card: the card fills with logo blue and
+   its contents switch to on-blue colours. Works by re-pointing the theme
+   variables inside the hovered card, so Tailwind token classes
+   (text-text-primary, bg-amber-brand, text-ink-void…) flip automatically:
+     text → white · accents → white · blue buttons → white with blue text
+     chips / icon circles / borders → white tints
+   Inline literal colours (style={{ color/background }}) are caught by the
+   attribute rules below. Add `hover-keep` to an element to opt it out
+   (e.g. the "Most popular" badge that sits on the card edge).
+   Unlayered so it wins over Tailwind utilities; uses `translate` so it
+   does not fight Framer Motion's inline transform. */
 .card-hover {
-  transition: translate 0.3s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+  transition: translate 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover *:not(.hover-keep) {
+  transition-property: color, background-color, border-color, opacity, translate, scale, gap, filter;
+  transition-duration: 0.3s;
 }
 .card-hover:hover {
+  --text-primary:   var(--on-brand-text);
+  --text-secondary: var(--on-brand-soft);
+  --text-muted:     var(--on-brand-muted);
+  --text-amber:     var(--on-brand-text);
+  --amber-brand:    var(--on-brand-text);
+  --amber-light:    var(--on-brand-text);
+  --amber-burn:     var(--on-brand-soft);
+  --amber-faint:    var(--on-brand-ghost);
+  --amber-glow:     var(--on-brand-ghost);
+  --ink-void:       var(--brand-fill);
+  --ink-base:       var(--on-brand-tint);
+  --ink-raised:     var(--on-brand-tint);
+  --ink-border:     var(--on-brand-tint);
+  --border:         var(--on-brand-tint);
+  --border-dark:    var(--on-brand-tint);
+  --border-amber:   var(--on-brand-muted);
+  --emerald-brand:  var(--on-brand-text);
+  --emerald-mid:    var(--on-brand-soft);
+  --emerald-pale:   var(--on-brand-tint);
+  --navy-brand:     var(--on-brand-tint);
+  --navy-mid:       var(--on-brand-soft);
   translate: 0 -4px;
-  border-color: var(--amber-brand) !important;
-  box-shadow: 0 0 0 1px var(--amber-brand), 0 16px 36px -14px var(--amber-shadow) !important;
+  color: var(--on-brand-text);
+  background: var(--brand-fill) !important;
+  border-color: var(--brand-fill) !important;
+  box-shadow: 0 18px 40px -16px var(--brand-fill-shadow) !important;
+}
+.card-hover:hover [style*="color"]:not(.hover-keep) {
+  color: var(--on-brand-soft) !important;
+}
+.card-hover:hover [style*="background"]:not(.hover-keep) {
+  background: var(--on-brand-tint) !important;
+}
+.card-hover:hover [style*="border"]:not(.hover-keep) {
+  border-color: var(--on-brand-muted) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .card-hover:hover { translate: none; }
