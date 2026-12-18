@@ -104,7 +104,7 @@ export default function ServicesBento() {
                   key={i}
                   variants={animation.fadeUp}
                   transition={{ delay: i * 0.06 }}
-                  className={`${card.span} rounded-xl p-7 flex flex-col items-center justify-center min-h-[180px]`}
+                  className={`card-hover ${card.span} rounded-xl p-7 flex flex-col items-center justify-center min-h-[180px]`}
                   style={{ background: card.bg }}
                 >
                   <p className="font-heading font-extrabold text-amber-brand leading-none mb-2"
@@ -122,7 +122,7 @@ export default function ServicesBento() {
                   key={i}
                   variants={animation.fadeUp}
                   transition={{ delay: i * 0.06 }}
-                  className={`${card.span} rounded-xl p-7 flex flex-col items-center justify-center min-h-[180px]`}
+                  className={`card-hover ${card.span} rounded-xl p-7 flex flex-col items-center justify-center min-h-[180px]`}
                   style={{ background: card.bg }}
                 >
                   <StatCounter
@@ -146,7 +146,7 @@ export default function ServicesBento() {
                 key={i}
                 variants={animation.fadeUp}
                 transition={{ delay: i * 0.06 }}
-                className={`${card.span} rounded-xl p-7 min-h-[200px] flex flex-col group hover:-translate-y-1 transition-transform duration-300 cursor-default`}
+                className={`card-hover ${card.span} rounded-xl p-7 min-h-[200px] flex flex-col group cursor-default`}
                 style={{
                   background: card.bg,
                   border: `1px solid ${isAmber ? 'transparent' : colors.ink.border}`,

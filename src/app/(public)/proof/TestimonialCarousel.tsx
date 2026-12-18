@@ -21,7 +21,7 @@ export default function TestimonialCarousel({ testimonials }: { testimonials: Db
         {doubled.map((t, i) => (
           <div
             key={i}
-            className="rounded-xl border p-6 flex flex-col gap-4 flex-shrink-0"
+            className="card-hover rounded-xl border p-6 flex flex-col gap-4 flex-shrink-0"
             style={{
               width: '320px',
               background: colors.ink.raised,

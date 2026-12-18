@@ -85,7 +85,7 @@ export default async function BlogIndexPage({
               <Link
                 key={blog.id}
                 href={`/blog/${blog.slug}`}
-                className="group rounded-xl overflow-hidden border flex flex-col hover:-translate-y-1 transition-transform duration-300"
+                className="card-hover group rounded-xl overflow-hidden border flex flex-col"
                 style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
               >
                 <div className="relative h-48 bg-ink-base overflow-hidden">

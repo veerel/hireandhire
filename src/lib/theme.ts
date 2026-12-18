@@ -15,6 +15,7 @@ export const colors = {
     burn:   '#004BA8',
     glow:   'rgba(0,94,208,0.12)',
     faint:  'rgba(0,94,208,0.06)',
+    shadow: 'rgba(0,94,208,0.22)',
     pale:   '#E8F1FD',
   },
   navy: {

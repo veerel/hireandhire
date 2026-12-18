@@ -76,7 +76,7 @@ export default function DeliverySlideshow() {
             <div
               key={fmt.name}
               onClick={() => setActive(i)}
-              className="snap-start flex-shrink-0 rounded-xl border p-6 cursor-pointer transition-all duration-200"
+              className="card-hover snap-start flex-shrink-0 rounded-xl border p-6 cursor-pointer"
               style={{
                 width: '280px',
                 background: active === i ? colors.ink.raised : colors.ink.base,

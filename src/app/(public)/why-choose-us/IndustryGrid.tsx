@@ -29,7 +29,7 @@ export default function IndustryGrid() {
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
           transition={{ delay: (i % 4) * 0.07 }}
-          className="rounded-xl border p-5"
+          className="card-hover rounded-xl border p-5"
           style={{ background: colors.ink.base, borderColor: colors.ink.border }}
         >
           <h3 className="font-heading font-bold text-xs text-amber-brand uppercase tracking-widest mb-2">

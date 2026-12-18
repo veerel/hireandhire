@@ -137,7 +137,7 @@ export default async function CaaSPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {INCLUDED.map((item) => (
               <div key={item.label}
-                className="rounded-xl border p-6 flex gap-4"
+                className="card-hover rounded-xl border p-6 flex gap-4"
                 style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
                 <span className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                   style={{ background: colors.emerald.pale }}>
@@ -165,7 +165,7 @@ export default async function CaaSPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {HOW_STEPS.map((step) => (
-              <div key={step.num} className="rounded-xl border p-7 relative"
+              <div key={step.num} className="card-hover rounded-xl border p-7 relative"
                 style={{ background: colors.ink.base, borderColor: colors.ink.border }}>
                 <span className="font-heading font-black text-5xl text-ink-border absolute top-5 right-6 select-none">
                   {step.num}
@@ -192,7 +192,7 @@ export default async function CaaSPage() {
             {FOR_WHO.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="rounded-xl border p-7"
+                <div key={item.title} className="card-hover rounded-xl border p-7"
                   style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
                     style={{ background: colors.amber.faint, border: `1px solid ${colors.border.amber}` }}>
@@ -255,7 +255,7 @@ export default async function CaaSPage() {
       <section className="py-20 bg-ink-void">
         <div className="max-w-[1100px] mx-auto px-5 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* CaaS is right for you */}
-          <div className="rounded-2xl border p-8"
+          <div className="card-hover rounded-2xl border p-8"
             style={{ background: colors.ink.raised, borderColor: colors.border.amber }}>
             <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-amber-brand mb-4">
               CaaS is right for you if…
@@ -280,7 +280,7 @@ export default async function CaaSPage() {
           </div>
 
           {/* Per-article makes more sense if */}
-          <div className="rounded-2xl border p-8"
+          <div className="card-hover rounded-2xl border p-8"
             style={{ background: colors.ink.base, borderColor: colors.ink.border }}>
             <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-text-muted mb-4">
               Per-article makes more sense if…
@@ -327,7 +327,7 @@ export default async function CaaSPage() {
               return (
                 <div
                   key={plan.id}
-                  className="relative rounded-2xl p-8 flex flex-col"
+                  className="card-hover relative rounded-2xl p-8 flex flex-col"
                   style={{
                     background: featured ? colors.ink.raised : colors.ink.base,
                     border:     `1px solid ${featured ? colors.amber.brand : colors.border.amber}`,

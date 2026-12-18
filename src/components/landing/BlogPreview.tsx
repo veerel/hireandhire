@@ -54,7 +54,7 @@ export default async function BlogPreview() {
             <Link
               key={blog.id}
               href={`/blog/${blog.slug}`}
-              className="group flex-shrink-0 w-72 md:w-auto snap-start rounded-xl overflow-hidden border hover:-translate-y-1 transition-transform duration-300 flex flex-col"
+              className="card-hover group flex-shrink-0 w-72 md:w-auto snap-start rounded-xl overflow-hidden border flex flex-col"
               style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
             >
               {/* Cover image */}

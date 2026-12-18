@@ -34,7 +34,7 @@ export default function ProofSection({ testimonials }: { testimonials: DbTestimo
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
           {SERP_CARDS.map((card, i) => (
             <motion.div key={i} variants={animation.fadeUp} transition={{ delay: i * 0.1 }}
-              className="rounded-xl p-6 group border cursor-default"
+              className="card-hover rounded-xl p-6 group border cursor-default"
               style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
               <div className="flex items-start gap-4 mb-4">
                 <span className="font-heading font-black text-sm px-2 py-1 rounded flex-shrink-0"
@@ -75,7 +75,7 @@ export default function ProofSection({ testimonials }: { testimonials: DbTestimo
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.animationPlayState = 'running'; }}
               >
                 {[...testimonials, ...testimonials].map((t, i) => (
-                  <div key={i} className="rounded-xl p-7 border flex-shrink-0 flex flex-col"
+                  <div key={i} className="card-hover rounded-xl p-7 border flex-shrink-0 flex flex-col"
                     style={{ background: colors.ink.raised, borderColor: colors.ink.border, width: '340px' }}>
                     <div className="flex gap-1 mb-4">
                       {Array.from({ length: t.rating }).map((_, j) => (

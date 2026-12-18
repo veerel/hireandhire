@@ -102,7 +102,7 @@ export default function HowWeDoItPage() {
               return (
                 <div
                   key={step.number}
-                  className="rounded-2xl border p-8 grid grid-cols-1 lg:grid-cols-5 gap-8"
+                  className="card-hover rounded-2xl border p-8 grid grid-cols-1 lg:grid-cols-5 gap-8"
                   style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
                 >
                   {/* Left */}

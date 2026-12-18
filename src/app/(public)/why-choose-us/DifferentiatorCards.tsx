@@ -41,7 +41,7 @@ export default function DifferentiatorCards() {
           whileInView="visible"
           viewport={{ once: true, margin: '-80px' }}
           transition={{ delay: (i % 3) * 0.1 }}
-          className="rounded-xl border p-6 hover:-translate-y-1 transition-transform duration-300"
+          className="card-hover rounded-xl border p-6"
           style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
         >
           <div className="w-7 h-7 rounded-full flex items-center justify-center mb-4"

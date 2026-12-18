@@ -145,7 +145,7 @@ export default function PricingTabs({ blogPackages, caasPlans }: Props) {
     const featured = Boolean(plan.is_featured);
     return (
       <div
-        className="relative rounded-2xl p-8 flex flex-col"
+        className="card-hover relative rounded-2xl p-8 flex flex-col"
         style={{
           background: featured ? colors.ink.raised : colors.ink.base,
           border:     `1px solid ${featured ? colors.amber.brand : colors.border.amber}`,

@@ -71,7 +71,7 @@ export default function AuthoritySection() {
               key={step.num}
               variants={animation.fadeUp}
               transition={{ delay: 0.1 + i * 0.1 }}
-              className="rounded-xl p-7"
+              className="card-hover rounded-xl p-7"
               style={{ background: colors.ink.void, border: `1px solid ${colors.ink.border}` }}
             >
               <p

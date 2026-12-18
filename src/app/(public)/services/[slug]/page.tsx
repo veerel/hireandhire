@@ -362,7 +362,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {svc.forWho.map((fw) => (
-              <div key={fw.title} className="rounded-xl border p-6"
+              <div key={fw.title} className="card-hover rounded-xl border p-6"
                 style={{ background: colors.ink.base, borderColor: colors.ink.border }}>
                 <h3 className="font-display font-bold text-lg text-text-primary mb-2">{fw.title}</h3>
                 <p className="font-body text-sm text-text-secondary leading-relaxed">{fw.desc}</p>

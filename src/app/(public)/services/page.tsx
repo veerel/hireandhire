@@ -101,7 +101,7 @@ export default function ServicesPage() {
               <Link
                 key={svc.slug}
                 href={`/services/${svc.slug}`}
-                className="group rounded-xl border p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300"
+                className="card-hover group rounded-xl border p-7 flex flex-col"
                 style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
               >
                 <div

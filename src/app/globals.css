@@ -13,6 +13,7 @@
   --amber-burn:   #004BA8;
   --amber-glow:   rgba(0, 94, 208, 0.12);
   --amber-faint:  rgba(0, 94, 208, 0.06);
+  --amber-shadow: rgba(0, 94, 208, 0.22);
   --amber-pale:   #E8F1FD;
 
   /* Navy */
@@ -90,6 +91,7 @@
   --color-amber-burn:    var(--amber-burn);
   --color-amber-glow:    var(--amber-glow);
   --color-amber-faint:   var(--amber-faint);
+  --color-amber-shadow:  var(--amber-shadow);
   --color-amber-pale:    var(--amber-pale);
 
   --color-navy-deep:     var(--navy-deep);
@@ -173,4 +175,21 @@
   html {
     @apply scroll-smooth;
   }
+}
+
+/* ─── Card hover (brand blue) ───────────────────────────────────────
+   Shared hover for every content card on the site. Unlayered so it wins
+   over Tailwind transition utilities; !important beats inline borderColor /
+   boxShadow set on some cards. Uses `translate` (not transform) so it does
+   not fight Framer Motion's inline transform. */
+.card-hover {
+  transition: translate 0.3s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  translate: 0 -4px;
+  border-color: var(--amber-brand) !important;
+  box-shadow: 0 0 0 1px var(--amber-brand), 0 16px 36px -14px var(--amber-shadow) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover { translate: none; }
 }

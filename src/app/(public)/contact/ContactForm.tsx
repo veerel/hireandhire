@@ -241,7 +241,7 @@ function ContactFormInner() {
                 <motion.div
                   key={item.q}
                   variants={animation.fadeUp}
-                  className="rounded-xl border p-4"
+                  className="card-hover rounded-xl border p-4"
                   style={{ background: colors.ink.base, borderColor: colors.ink.border }}
                 >
                   <p className="font-heading font-bold text-sm text-text-primary mb-1">{item.q}</p>

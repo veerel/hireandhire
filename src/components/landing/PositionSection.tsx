@@ -77,16 +77,10 @@ export default function PositionSection() {
               key={d.number}
               variants={animation.fadeUp}
               transition={{ delay: 0.1 + i * 0.1 }}
-              className="rounded-xl p-7 border group hover:-translate-y-1 transition-transform duration-300"
+              className="card-hover rounded-xl p-7 border group"
               style={{
                 background: colors.ink.base,
                 borderColor: colors.ink.border,
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLDivElement).style.borderColor = colors.border.amber;
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLDivElement).style.borderColor = colors.ink.border;
               }}
             >
               <p className="font-heading text-xs font-bold text-text-muted uppercase tracking-widest mb-3">

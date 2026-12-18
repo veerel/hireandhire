@@ -136,7 +136,7 @@ export default async function ProofPage() {
             {SERP_ENTRIES.map((entry, i) => (
               <div
                 key={i}
-                className="group rounded-xl border p-5 overflow-hidden relative cursor-default"
+                className="card-hover group rounded-xl border p-5 overflow-hidden relative cursor-default"
                 style={{ background: colors.ink.raised, borderColor: colors.ink.border }}
               >
                 {/* Position badge — always visible */}
@@ -220,7 +220,7 @@ export default async function ProofPage() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {INDUSTRIES.map((ind) => (
-              <div key={ind.label} className="rounded-xl border p-5"
+              <div key={ind.label} className="card-hover rounded-xl border p-5"
                 style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
                 <h3 className="font-heading font-bold text-sm text-amber-brand mb-2">{ind.label}</h3>
                 <p className="font-body text-xs text-text-secondary leading-relaxed">{ind.desc}</p>
