@@ -136,10 +136,10 @@ export default function ServicesBento() {
             }
 
             const isAmber = !!card.isAmber;
-            const textColor = isAmber ? colors.ink.void : colors.text.primary;
-            const bodyColor = isAmber ? 'rgba(10,9,8,0.65)' : colors.text.secondary;
-            const tagBg = isAmber ? 'rgba(10,9,8,0.12)' : 'rgba(255,255,255,0.06)';
-            const tagColor = isAmber ? colors.ink.void : colors.text.muted;
+            const textColor = isAmber ? colors.onBrand.text : colors.text.primary;
+            const bodyColor = isAmber ? colors.onBrand.soft : colors.text.secondary;
+            const tagBg = isAmber ? colors.onBrand.tint : colors.amber.faint;
+            const tagColor = isAmber ? colors.onBrand.text : colors.text.muted;
 
             return (
               <motion.div
@@ -154,7 +154,7 @@ export default function ServicesBento() {
               >
                 <div className="flex items-start justify-between mb-4">
                   <span className="font-heading text-xs font-bold uppercase tracking-widest"
-                    style={{ color: isAmber ? 'rgba(10,9,8,0.45)' : colors.text.muted }}>
+                    style={{ color: isAmber ? colors.onBrand.muted : colors.text.muted }}>
                     {card.num}
                   </span>
                   <span className="text-2xl">{card.icon}</span>

@@ -94,7 +94,7 @@ export default function PackagesAdminPage() {
                 style={{ background: colors.ink.raised, borderColor: p.is_featured ? colors.amber.brand : colors.ink.border }}>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="font-heading text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded"
-                    style={{ background: p.type === 'caas' ? colors.navy.brand : colors.ink.border, color: p.type === 'caas' ? '#fff' : colors.text.muted }}>
+                    style={{ background: p.type === 'caas' ? colors.navy.brand : colors.ink.border, color: p.type === 'caas' ? colors.onBrand.text : colors.text.muted }}>
                     {p.type === 'caas' ? 'CaaS' : 'Blog'}
                   </span>
                   {p.badge_text && (

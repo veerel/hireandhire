@@ -244,7 +244,7 @@ export default function HowWeDoItPage() {
                 <li key={item} className="flex items-start gap-3">
                   <span className="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 shrink-0"
                     style={{ background: colors.navy.brand + '33', border: `1px solid ${colors.navy.brand}` }}>
-                    <Check size={11} style={{ color: colors.navy.pale }} />
+                    <Check size={11} style={{ color: colors.navy.brand }} />
                   </span>
                   <span className="font-body text-sm text-text-secondary">{item}</span>
                 </li>

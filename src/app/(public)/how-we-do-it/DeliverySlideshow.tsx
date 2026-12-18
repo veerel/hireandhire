@@ -81,7 +81,7 @@ export default function DeliverySlideshow() {
                 width: '280px',
                 background: active === i ? colors.ink.raised : colors.ink.base,
                 borderColor: active === i ? colors.amber.brand : colors.ink.border,
-                boxShadow: active === i ? `0 0 30px rgba(232,148,26,0.08)` : 'none',
+                boxShadow: active === i ? `0 0 30px ${colors.amber.glow}` : 'none',
               }}
             >
               <p

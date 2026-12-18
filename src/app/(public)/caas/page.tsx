@@ -290,7 +290,7 @@ export default async function CaaSPage() {
                 <li key={point} className="flex items-start gap-3">
                   <span className="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 shrink-0"
                     style={{ background: colors.navy.brand + '33', border: `1px solid ${colors.navy.brand}` }}>
-                    <Check size={11} style={{ color: colors.navy.pale }} />
+                    <Check size={11} style={{ color: colors.navy.brand }} />
                   </span>
                   <span className="font-body text-sm text-text-secondary leading-relaxed">{point}</span>
                 </li>
@@ -331,12 +331,12 @@ export default async function CaaSPage() {
                   style={{
                     background: featured ? colors.ink.raised : colors.ink.base,
                     border:     `1px solid ${featured ? colors.amber.brand : colors.border.amber}`,
-                    boxShadow:  featured ? '0 0 60px rgba(232,148,26,0.10)' : 'none',
+                    boxShadow:  featured ? `0 0 60px ${colors.amber.glow}` : 'none',
                   }}
                 >
                   {featured && (
                     <div className="absolute inset-0 rounded-2xl pointer-events-none"
-                      style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,148,26,0.07) 0%, transparent 70%)' }} />
+                      style={{ background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${colors.amber.faint} 0%, transparent 70%)` }} />
                   )}
                   {plan.badge_text && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">

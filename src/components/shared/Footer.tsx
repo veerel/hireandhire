@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Phone } from 'lucide-react';
 
 const SERVICES = [
@@ -31,9 +32,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <p className="font-heading font-black text-xl text-text-primary mb-1">
-              HIRE <span className="text-amber-brand">n</span> HIRE
-            </p>
+            <Image src="/images/logo.jpg" alt="Hire n Hire" width={163} height={44} className="rounded-md mb-3" />
             <p className="font-body text-xs text-text-muted tracking-widest uppercase mb-4">
               Express to Impress
             </p>
@@ -121,8 +120,7 @@ export default function Footer() {
           </p>
           <Link
             href="/admin/login"
-            className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg border transition-colors text-text-muted hover:text-amber-brand hover:border-amber-brand/40"
-            style={{ borderColor: 'rgba(255,255,255,0.07)' }}
+            className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg border border-ink-border transition-colors text-text-muted hover:text-amber-brand hover:border-amber-brand/40"
           >
             Admin Login
           </Link>

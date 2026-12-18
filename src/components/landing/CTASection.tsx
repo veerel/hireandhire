@@ -56,7 +56,7 @@ export default function CTASection() {
           fontFamily: '"Playfair Display", serif',
           fontSize: 'clamp(120px, 20vw, 260px)',
           fontWeight: 900,
-          color: 'rgba(0,0,0,0.06)',
+          color: colors.onBrand.ghost,
           lineHeight: 1,
           whiteSpace: 'nowrap',
         }}
@@ -75,7 +75,7 @@ export default function CTASection() {
           >
             <p
               className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] mb-4"
-              style={{ color: 'rgba(10,9,8,0.45)' }}
+              style={{ color: colors.onBrand.muted }}
             >
               Ready to Start?
             </p>
@@ -83,7 +83,7 @@ export default function CTASection() {
               className="font-display font-black leading-tight mb-4"
               style={{
                 fontSize: 'clamp(34px, 4vw, 54px)',
-                color: colors.ink.void,
+                color: colors.onBrand.text,
               }}
             >
               Let&rsquo;s write something{' '}
@@ -91,13 +91,13 @@ export default function CTASection() {
             </h2>
             <p
               className="font-body text-lg leading-relaxed mb-8"
-              style={{ color: 'rgba(10,9,8,0.55)' }}
+              style={{ color: colors.onBrand.soft }}
             >
               Tell us what you need. We&rsquo;ll come back with a plan within 24 hours.
             </p>
             <p
               className="font-body text-sm"
-              style={{ color: 'rgba(10,9,8,0.45)' }}
+              style={{ color: colors.onBrand.muted }}
             >
               No credit card. No contracts. Just great content.
             </p>
@@ -112,11 +112,11 @@ export default function CTASection() {
           >
             {done ? (
               <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-                <CheckCircle size={48} style={{ color: colors.emerald.brand }} />
-                <h3 className="font-display font-bold text-2xl" style={{ color: colors.ink.void }}>
+                <CheckCircle size={48} style={{ color: colors.onBrand.text }} />
+                <h3 className="font-display font-bold text-2xl" style={{ color: colors.onBrand.text }}>
                   Message received!
                 </h3>
-                <p className="font-body text-base" style={{ color: 'rgba(10,9,8,0.6)' }}>
+                <p className="font-body text-base" style={{ color: colors.onBrand.soft }}>
                   We&rsquo;ll be in touch within 24 hours.
                 </p>
               </div>
@@ -125,22 +125,22 @@ export default function CTASection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="cta-name" className="font-heading text-xs font-bold uppercase tracking-widest"
-                      style={{ color: 'rgba(10,9,8,0.55)' }}>Name *</Label>
+                      style={{ color: colors.onBrand.soft }}>Name *</Label>
                     <Input
                       id="cta-name" required value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your name"
-                      className="bg-white/80 border-0 text-ink-void placeholder:text-ink-void/40 focus-visible:ring-ink-void h-11"
+                      className="bg-ink-void border-0 text-text-primary placeholder:text-text-muted focus-visible:ring-on-brand-text h-11"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="cta-email" className="font-heading text-xs font-bold uppercase tracking-widest"
-                      style={{ color: 'rgba(10,9,8,0.55)' }}>Email *</Label>
+                      style={{ color: colors.onBrand.soft }}>Email *</Label>
                     <Input
                       id="cta-email" type="email" required value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@company.com"
-                      className="bg-white/80 border-0 text-ink-void placeholder:text-ink-void/40 focus-visible:ring-ink-void h-11"
+                      className="bg-ink-void border-0 text-text-primary placeholder:text-text-muted focus-visible:ring-on-brand-text h-11"
                     />
                   </div>
                 </div>
@@ -148,21 +148,21 @@ export default function CTASection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="cta-phone" className="font-heading text-xs font-bold uppercase tracking-widest"
-                      style={{ color: 'rgba(10,9,8,0.55)' }}>Phone</Label>
+                      style={{ color: colors.onBrand.soft }}>Phone</Label>
                     <Input
                       id="cta-phone" value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 98765 43210"
-                      className="bg-white/80 border-0 text-ink-void placeholder:text-ink-void/40 focus-visible:ring-ink-void h-11"
+                      className="bg-ink-void border-0 text-text-primary placeholder:text-text-muted focus-visible:ring-on-brand-text h-11"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="cta-service" className="font-heading text-xs font-bold uppercase tracking-widest"
-                      style={{ color: 'rgba(10,9,8,0.55)' }}>Service</Label>
+                      style={{ color: colors.onBrand.soft }}>Service</Label>
                     <select
                       id="cta-service" value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
-                      className="w-full h-11 rounded-md px-3 font-body text-sm bg-white/80 border-0 text-ink-void focus:outline-none focus:ring-2 focus:ring-ink-void"
+                      className="w-full h-11 rounded-md px-3 font-body text-sm bg-ink-void border-0 text-text-primary focus:outline-none focus:ring-2 focus:ring-on-brand-text"
                     >
                       <option value="">Select a service</option>
                       {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -172,12 +172,12 @@ export default function CTASection() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="cta-msg" className="font-heading text-xs font-bold uppercase tracking-widest"
-                    style={{ color: 'rgba(10,9,8,0.55)' }}>Message</Label>
+                    style={{ color: colors.onBrand.soft }}>Message</Label>
                   <Textarea
                     id="cta-msg" rows={4} value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell us about your content goals…"
-                    className="bg-white/80 border-0 text-ink-void placeholder:text-ink-void/40 focus-visible:ring-ink-void resize-none"
+                    className="bg-ink-void border-0 text-text-primary placeholder:text-text-muted focus-visible:ring-on-brand-text resize-none"
                   />
                 </div>
 

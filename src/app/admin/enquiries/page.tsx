@@ -17,8 +17,8 @@ type StatusTab = typeof STATUS_TABS[number];
 const BADGE_STYLE: Record<string, { bg: string; color: string }> = {
   new:      { bg: `${colors.amber.brand}22`, color: colors.amber.brand },
   read:     { bg: `${colors.emerald.brand}22`, color: colors.emerald.brand },
-  replied:  { bg: `${colors.navy.mid}44`, color: '#8899dd' },
-  archived: { bg: 'rgba(156,152,137,0.15)', color: colors.text.muted },
+  replied:  { bg: `${colors.navy.mid}22`, color: colors.navy.mid },
+  archived: { bg: `${colors.text.muted}26`, color: colors.text.muted },
 };
 
 export default function EnquiriesPage() {

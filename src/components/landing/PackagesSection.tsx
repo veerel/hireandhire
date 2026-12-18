@@ -32,11 +32,11 @@ export default function PackagesSection({ packages }: { packages: DbPackage[] })
                 style={{
                   background:  featured ? colors.ink.raised : colors.ink.base,
                   border:      `1px solid ${featured ? colors.amber.brand : colors.border.amber}`,
-                  boxShadow:   featured ? '0 0 60px rgba(232,148,26,0.12)' : 'none',
+                  boxShadow:   featured ? `0 0 60px ${colors.amber.glow}` : 'none',
                 }}>
                 {featured && (
                   <div className="absolute inset-0 rounded-2xl pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,148,26,0.08) 0%, transparent 70%)' }} />
+                    style={{ background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${colors.amber.faint} 0%, transparent 70%)` }} />
                 )}
                 {pkg.badge_text && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">

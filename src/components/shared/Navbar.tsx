@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { colors } from '@/lib/theme';
@@ -66,8 +67,8 @@ export default function Navbar() {
     >
       <nav className="max-w-[1200px] mx-auto px-4 lg:px-10 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
-        <Link href="/" className="font-heading font-black text-base text-text-primary tracking-tight shrink-0">
-          HIRE <span className="text-amber-brand">n</span> HIRE
+        <Link href="/" className="shrink-0" aria-label="Hire n Hire — home">
+          <Image src="/images/logo.jpg" alt="Hire n Hire" width={149} height={40} className="rounded-md" priority />
         </Link>
 
         {/* Desktop nav */}
@@ -148,9 +149,7 @@ export default function Navbar() {
           </SheetTrigger>
           <SheetContent side="right" className="w-72 border-l border-ink-border bg-ink-void p-6 flex flex-col gap-6">
             <div className="flex items-center justify-between">
-              <span className="font-heading font-black text-text-primary">
-                HIRE <span className="text-amber-brand">n</span> HIRE
-              </span>
+              <Image src="/images/logo.jpg" alt="Hire n Hire" width={126} height={34} className="rounded-md" />
               <button onClick={() => setOpen(false)} className="text-text-secondary">
                 <X size={20} />
               </button>

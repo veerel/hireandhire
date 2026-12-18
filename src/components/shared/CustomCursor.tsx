@@ -75,7 +75,7 @@ export default function CustomCursor() {
           width: ringSize,
           height: ringSize,
           borderRadius: '50%',
-          border: `1px solid rgba(245,166,35,0.45)`,
+          border: `1px solid ${colors.amber.brand}73`,
           marginLeft: -(ringSize / 2),
           marginTop: -(ringSize / 2),
           transition: 'width .2s, height .2s, margin .2s',

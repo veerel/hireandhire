@@ -1,35 +1,49 @@
 // SINGLE SOURCE OF TRUTH for all colours, fonts, and animation tokens.
 // Never hardcode any hex value outside this file.
 
+// LIGHT THEME (Dec 2026 rebrand). Token names are kept from the original
+// dark theme so components did not need restructuring:
+//   amber.*  = brand accent  → now the logo blue (#005ED0) scale
+//   ink.*    = surfaces      → now white / soft blue-grey tints
+//   text.*   = text on surfaces → now navy ink
+//   onBrand.* = text/overlays placed ON a solid brand-blue background
 export const colors = {
   amber: {
-    light:  '#F5A623',
-    brand:  '#E8941A',
-    deep:   '#C47510',
-    burn:   '#F07848',
-    glow:   'rgba(245,166,35,0.14)',
-    faint:  'rgba(245,166,35,0.06)',
-    pale:   '#FEF6E8',
+    light:  '#3B86E8',
+    brand:  '#005ED0',
+    deep:   '#004FB0',
+    burn:   '#004BA8',
+    glow:   'rgba(0,94,208,0.12)',
+    faint:  'rgba(0,94,208,0.06)',
+    pale:   '#E8F1FD',
   },
   navy: {
-    deep:   '#0D1540',
-    brand:  '#1E2B6B',
-    mid:    '#2D3A8C',
-    royal:  '#3D52A8',
-    pale:   '#EEF0FA',
+    deep:   '#0B1B3A',
+    brand:  '#123D8F',
+    mid:    '#2A5CC4',
+    royal:  '#3D72D9',
+    pale:   '#EAF1FC',
   },
   ink: {
-    void:   '#0A0908',
-    deep:   '#111009',
-    base:   '#1A1916',
-    raised: '#242320',
-    border: 'rgba(255,255,255,0.07)',
+    void:   '#FFFFFF',
+    deep:   '#F5F8FD',
+    base:   '#EEF3FB',
+    raised: '#E5EDF8',
+    border: 'rgba(11,27,58,0.10)',
+    dot:    'rgba(11,27,58,0.16)',
   },
   text: {
-    primary:   '#FAFAF8',
-    secondary: 'rgba(250,250,248,0.45)',
-    muted:     '#9C9889',
-    amber:     '#F5A623',
+    primary:   '#0B1B3A',
+    secondary: 'rgba(11,27,58,0.66)',
+    muted:     '#5F6C84',
+    amber:     '#005ED0',
+  },
+  onBrand: {
+    text:   '#FFFFFF',
+    soft:   'rgba(255,255,255,0.80)',
+    muted:  'rgba(255,255,255,0.62)',
+    tint:   'rgba(255,255,255,0.16)',
+    ghost:  'rgba(255,255,255,0.08)',
   },
   emerald: {
     brand:  '#1A7A5E',
@@ -37,10 +51,10 @@ export const colors = {
     pale:   '#E8F5F0',
   },
   border: {
-    dark:   'rgba(255,255,255,0.07)',
-    amber:  'rgba(245,166,35,0.22)',
-    navy:   'rgba(30,43,107,0.20)',
-    light:  'rgba(28,27,23,0.09)',
+    dark:   'rgba(11,27,58,0.10)',
+    amber:  'rgba(0,94,208,0.28)',
+    navy:   'rgba(18,61,143,0.20)',
+    light:  'rgba(11,27,58,0.09)',
   },
 } as const;
 

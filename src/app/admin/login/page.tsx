@@ -3,10 +3,12 @@
 import { useState, Suspense } from 'react';
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
+import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
+import { colors } from '@/lib/theme';
 
 function LoginForm() {
   const [email,    setEmail]    = useState('');
@@ -45,15 +47,13 @@ function LoginForm() {
         aria-hidden
         style={{
           background:
-            'radial-gradient(600px circle at 60% 30%, rgba(245,166,35,0.06) 0%, transparent 70%)',
+            `radial-gradient(600px circle at 60% 30%, ${colors.amber.faint} 0%, transparent 70%)`,
         }}
       />
 
       <div className="relative w-full max-w-md">
         <div className="mb-8 text-center">
-          <p className="font-heading text-xs tracking-[0.2em] uppercase text-amber-brand mb-3">
-            HIRE n HIRE
-          </p>
+          <Image src="/images/logo-mark.jpg" alt="Hire n Hire" width={72} height={72} className="mx-auto mb-4 rounded-full" priority />
           <h1 className="font-display text-3xl font-black text-text-primary">
             Admin Login
           </h1>
@@ -64,7 +64,7 @@ function LoginForm() {
 
         <div
           className="rounded-xl bg-ink-base px-8 py-8 border"
-          style={{ borderColor: 'rgba(245,166,35,0.18)' }}
+          style={{ borderColor: colors.border.amber }}
         >
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div className="space-y-1.5">

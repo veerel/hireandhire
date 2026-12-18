@@ -38,7 +38,7 @@ export default function ProofSection({ testimonials }: { testimonials: DbTestimo
               style={{ background: colors.ink.raised, borderColor: colors.ink.border }}>
               <div className="flex items-start gap-4 mb-4">
                 <span className="font-heading font-black text-sm px-2 py-1 rounded flex-shrink-0"
-                  style={{ background: colors.emerald.brand, color: '#fff' }}>
+                  style={{ background: colors.emerald.brand, color: colors.onBrand.text }}>
                   {card.rank}
                 </span>
                 <div className="min-w-0">

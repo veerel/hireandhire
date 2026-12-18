@@ -143,7 +143,7 @@ export default async function ProofPage() {
                 <div className="absolute top-3 right-3">
                   <span
                     className="font-heading font-black text-sm px-2.5 py-1 rounded-full"
-                    style={{ background: colors.emerald.brand, color: '#fff' }}
+                    style={{ background: colors.emerald.brand, color: colors.onBrand.text }}
                   >
                     {entry.rank}
                   </span>

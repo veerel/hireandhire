@@ -39,7 +39,7 @@ export default function AuthoritySection() {
       <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
         {/* Stats row */}
         <FadeChild>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20 pb-20 border-b border-white/10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20 pb-20 border-b border-ink-border">
             <StatCounter end={500} suffix="+" label="Websites ranked" numberClassName="text-4xl" />
             <StatCounter end={150} suffix="+" label="Happy clients" numberClassName="text-4xl" />
             <StatCounter end={312} suffix="%" label="Avg ranking improvement" numberClassName="text-4xl" />
@@ -72,7 +72,7 @@ export default function AuthoritySection() {
               variants={animation.fadeUp}
               transition={{ delay: 0.1 + i * 0.1 }}
               className="rounded-xl p-7"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+              style={{ background: colors.ink.void, border: `1px solid ${colors.ink.border}` }}
             >
               <p
                 className="font-heading font-black mb-4"

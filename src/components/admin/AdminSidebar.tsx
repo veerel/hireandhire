@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import {
@@ -62,10 +63,8 @@ export default function AdminSidebar({ unreadEnquiries = 0 }: AdminSidebarProps)
     >
       {/* Logo */}
       <div className="px-5 py-5 border-b" style={{ borderColor: colors.ink.border }}>
-        <p className="font-heading font-black text-text-primary">
-          HnH <span style={{ color: colors.amber.brand }}>Admin</span>
-        </p>
-        <p className="font-body text-xs text-text-muted mt-0.5">Content Writing CMS</p>
+        <Image src="/images/logo.jpg" alt="Hire n Hire" width={134} height={36} className="rounded-md" />
+        <p className="font-body text-xs text-text-muted mt-2">Admin · Content Writing CMS</p>
       </div>
 
       {/* Nav */}

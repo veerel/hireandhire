@@ -15,7 +15,7 @@ interface RecentEnquiry { id: string; name: string; email: string; service: stri
 
 const STATUS_COLORS: Record<string, string> = {
   new: colors.amber.brand, read: colors.emerald.brand,
-  replied: '#8899dd', archived: colors.text.muted,
+  replied: colors.navy.mid, archived: colors.text.muted,
 };
 
 export default function DashboardPage() {

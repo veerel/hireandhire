@@ -56,17 +56,17 @@ export default function HeroSection() {
     <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-ink-void pt-20">
       {/* Dot grid */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        backgroundImage: 'radial-gradient(circle, rgba(156,152,137,0.28) 1px, transparent 1px)',
+        backgroundImage: `radial-gradient(circle, ${colors.ink.dot} 1px, transparent 1px)`,
         backgroundSize: '28px 28px',
         WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%)',
         maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%)',
       }} />
-      {/* Amber glow */}
+      {/* Brand glow */}
       <div className="absolute top-0 right-0 w-[700px] h-[700px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.065) 0%, transparent 70%)' }} />
+        style={{ background: `radial-gradient(circle, ${colors.amber.glow} 0%, transparent 70%)` }} />
       {/* Navy glow */}
       <div className="absolute bottom-0 left-0 w-[380px] h-[380px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(30,43,107,0.18) 0%, transparent 70%)' }} />
+        style={{ background: `radial-gradient(circle, ${colors.amber.faint} 0%, transparent 70%)` }} />
 
       <div className="relative max-w-[1100px] mx-auto px-5 lg:px-12 py-16">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}

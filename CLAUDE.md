@@ -39,36 +39,15 @@
 `src/lib/theme.ts` is THE ONLY place hex values live.
 **Never hardcode hex anywhere else.** The `@theme` block in `globals.css` must mirror it exactly.
 
-```typescript
-// src/lib/theme.ts
-export const colors = {
-  amber: {
-    light:  '#F5A623', brand:  '#E8941A', deep:   '#C47510',
-    burn:   '#F07848', glow:   'rgba(245,166,35,0.14)',
-    faint:  'rgba(245,166,35,0.06)', pale: '#FEF6E8',
-  },
-  navy:  { deep: '#0D1540', brand: '#1E2B6B', mid: '#2D3A8C', royal: '#3D52A8', pale: '#EEF0FA' },
-  ink:   { void: '#0A0908', deep: '#111009', base: '#1A1916', raised: '#242320' },
-  text:  { primary: '#FAFAF8', secondary: 'rgba(250,250,248,0.45)', muted: '#9C9889', amber: '#F5A623' },
-  emerald: { brand: '#1A7A5E', mid: '#2BA882', pale: '#E8F5F0' },
-  border: { dark: 'rgba(255,255,255,0.07)', amber: 'rgba(245,166,35,0.22)', navy: 'rgba(30,43,107,0.20)', light: 'rgba(28,27,23,0.09)' },
-} as const;
+Light theme since the Dec 2026 rebrand (new logo, brand blue `#005ED0`). Token **names** were kept from the
+original dark theme so components did not need restructuring:
+- `amber.*` = brand accent → logo-blue scale (`amber.brand` = `#005ED0`)
+- `ink.*` = surfaces → white / soft blue-grey tints (`ink.void` = `#FFFFFF`)
+- `text.*` = text on surfaces → navy ink (`text.primary` = `#0B1B3A`)
+- `onBrand.*` = text/overlays placed ON a solid brand-blue background (white + white alphas)
+- `text-ink-void` on an `bg-amber-brand` button = white text on blue (intended)
 
-export const fonts = {
-  display: '"Playfair Display", serif',
-  heading: '"Syne", sans-serif',
-  body:    '"DM Sans", sans-serif',
-} as const;
-
-export const animation = {
-  fadeUp:     { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } } },
-  fadeIn:     { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.6, ease: 'easeOut' } } },
-  stagger:    { visible: { transition: { staggerChildren: 0.12 } } },
-  slideRight: { hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: 'easeOut' } } },
-  counterDuration: 1.8, marqueeDuration: 22,
-  typewriterSpeed: 88, typewriterDelete: 44, typewriterPause: 1900,
-} as const;
-```
+See `src/lib/theme.ts` for every value.
 
 `globals.css` `@theme` block must have all these as `--color-*` and `--font-*` variables.
 
@@ -108,11 +87,13 @@ export const animation = {
 
 ---
 
-## Dark Theme Rules
-- Every public page background starts at `ink.void`
-- Section rotation: `ink.void` → `ink.deep` → `navy.brand`
-- Cards: `ink.base` or `ink.raised` only — never white/light on public pages
-- Only exceptions: amber CTA section + admin dashboard
+## Light Theme Rules (client-requested rebrand, Dec 2026)
+- Every public page background starts at `ink.void` (white)
+- Section rotation: `ink.void` → `ink.deep` → `ink.base` (soft blue-grey tints)
+- Cards: `ink.base`, `ink.raised` or `ink.void` with `ink.border`
+- Solid brand-blue blocks (CTA section, featured bento card): use `onBrand.*` for text
+- Logo: `/public/images/logo.jpg` (horizontal, white on blue); `/public/images/logo-mark.jpg` (circle) for favicon/login
+- Admin uses the same light tokens
 
 ---
 
@@ -149,7 +130,7 @@ export const animation = {
 ## What NOT To Do
 - ❌ No ORM — mysql2 raw SQL only
 - ❌ No hex values outside `theme.ts`
-- ❌ No light/white backgrounds on public pages
+- ❌ No dark/black page backgrounds — the site is light-themed
 - ❌ No FAQ section on landing page
 - ❌ No WhatsApp enquiry source tracking
 - ❌ No multiple admin roles — single admin only
