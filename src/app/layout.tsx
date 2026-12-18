@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   description:
     "HIRE n HIRE is India's dedicated content writing agency. We write SEO blogs, web copy, white papers & CaaS retainers for corporates, agencies & web builders.",
   icons: {
-    icon: [{ url: '/favicon.png', type: 'image/png' }],
-    apple: { url: '/favicon.png' },
+    icon: [{ url: '/favicon.png?v=2', type: 'image/png' }],
+    apple: { url: '/favicon.png?v=2' },
   },
 };
 

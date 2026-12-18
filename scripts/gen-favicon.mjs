@@ -3,7 +3,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const src = join(__dirname, '../public/images/logo.jpg');
+const src = join(__dirname, '../public/images/logo-mark.jpg');
 const out = join(__dirname, '../public/favicon.png');
 
 await sharp(src)
